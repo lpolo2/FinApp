@@ -1,10 +1,10 @@
 const fs = require('node:fs'),
-  path = require('node:path'),
-  os = require('node:os');
+  path = require('node:path');
 const { spawn, execFileSync } = require('node:child_process');
 const assert = require('node:assert/strict');
 const { createPreviewServer } = require('./preview-static.cjs');
 const { browserRuntime } = require('./qa/browser-runtime.cjs');
+const { browserLaunchArgs, waitForBrowserPort } = require('./browser-launch.cjs');
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function main() {
   const server = createPreviewServer();
@@ -34,32 +34,13 @@ async function main() {
   const scratch = path.resolve(__dirname, '../build/qa');
   fs.mkdirSync(scratch, { recursive: true });
   const profile = fs.mkdtempSync(path.join(scratch, 'finapp-demo-browser-'));
-  const child = spawn(
-    browser,
-    [
-      '--headless=new',
-      '--disable-gpu',
-      '--no-first-run',
-      '--disable-background-networking',
-      '--disable-default-apps',
-      ...(process.platform !== 'win32' && process.getuid?.() === 0 ? ['--no-sandbox'] : []),
-      '--remote-debugging-port=0',
-      `--user-data-dir=${profile}`,
-      'about:blank',
-    ],
-    { stdio: 'ignore', windowsHide: true },
-  );
+  const child = spawn(browser, browserLaunchArgs(profile), {
+    stdio: ['ignore', 'ignore', 'pipe'],
+    windowsHide: true,
+  });
   let ws, call;
   try {
-    let port;
-    for (let i = 0; i < 100; i++) {
-      try {
-        port = fs.readFileSync(path.join(profile, 'DevToolsActivePort'), 'utf8').split('\n')[0];
-        break;
-      } catch {}
-      await sleep(100);
-    }
-    if (!port) throw Error('Headless browser did not start.');
+    const port = await waitForBrowserPort(child, profile);
     const targets = await (await fetch(`http://127.0.0.1:${port}/json/list`)).json();
     ws = new WebSocket(targets.find((t) => t.type === 'page').webSocketDebuggerUrl);
     await new Promise((r) => ws.addEventListener('open', r, { once: true }));

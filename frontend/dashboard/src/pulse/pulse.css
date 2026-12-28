@@ -25,16 +25,16 @@
 }
 @media (min-width: 761px) {
   #workspace-sidebar > nav {
-    /* Distributed spare height between tab rows instead of leaving a hole below Help Center. */
+    /* Keep the tabs compact even when the desktop sidebar has spare height. */
     display: flex;
     flex-direction: column;
-    flex: 1 0 auto;
-    justify-content: space-between;
+    flex: 0 0 auto;
+    justify-content: flex-start;
     margin-bottom: 16px;
   }
   #workspace-sidebar > .workspace-support {
-    /* Preserved a constant resource gap across zoom levels and available heights. */
-    margin-top: 0;
+    /* Put spare height below the tabs, keeping Help Center at the bottom. */
+    margin-top: auto;
   }
 }
 @media (min-width: 761px) and (max-height: 1000px) {
