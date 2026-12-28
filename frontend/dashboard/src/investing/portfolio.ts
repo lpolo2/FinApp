@@ -1,6 +1,6 @@
+import { demoRequest } from '../demo/request';
 import { API_BASE } from '../common/finance';
 import { notifyPulseUpdate } from '../pulse/pulse-events';
-import { sessionHeaders } from '../common/session';
 
 export interface Holding {
   symbol: string;
@@ -281,7 +281,7 @@ export function saveLocalHoldings(storageKey: string, holdings: Holding[]) {
   } catch {
     /* Ignore private browsing quota errors */
   }
-  // Updated visible Pulse signals after an existing holdings cache changed; avoided another portfolio fetch.
+  // Updated visible Pulse signals after an existing holdings cache changed; avoided another portfolio demoRequest.
   notifyPulseUpdate(storageKey);
 }
 
@@ -354,13 +354,13 @@ export async function loadUnifiedHoldings(
   demo?: boolean,
   signal?: AbortSignal,
 ): Promise<{ holdings: Holding[]; stocks: Stock[]; positions: StockPosition[] }> {
-  // 1. Signed-in users: Attempt backend fetch from PostgreSQL
+  // 1. Signed-in users: Attempt backend demoRequest from PostgreSQL
   if (!demo && userId && userId > 0) {
     try {
-      const headers = { ...sessionHeaders() };
+      const headers = { ...{} };
       const [stocksRes, positionsRes] = await Promise.all([
-        fetch(`${API_BASE}/stocks`, { headers, credentials: 'include', signal }),
-        fetch(`${API_BASE}/positions`, { headers, credentials: 'include', signal }),
+        demoRequest(`${API_BASE}/stocks`, { headers, signal }),
+        demoRequest(`${API_BASE}/positions`, { headers, signal }),
       ]);
 
       if (stocksRes.ok) {
@@ -464,10 +464,10 @@ export async function addStockUnified({
 
   if (!demo && userId && userId > 0) {
     if (stockId) {
-      const res = await fetch(`${API_BASE}/stocks/${stockId}`, {
+      const res = await demoRequest(`${API_BASE}/stocks/${stockId}`, {
         method: 'PUT',
-        headers: { 'Content-Type': 'application/json', ...sessionHeaders() },
-        credentials: 'include',
+        headers: { 'Content-Type': 'application/json', ...{} },
+
         body: JSON.stringify({
           ticker: sym,
           companyName: companyName || sym,
@@ -486,10 +486,10 @@ export async function addStockUnified({
         throw new Error(msg);
       }
     } else {
-      const res = await fetch(`${API_BASE}/stocks`, {
+      const res = await demoRequest(`${API_BASE}/stocks`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', ...sessionHeaders() },
-        credentials: 'include',
+        headers: { 'Content-Type': 'application/json', ...{} },
+
         body: JSON.stringify({
           userId,
           ticker: sym,
@@ -583,10 +583,10 @@ export async function updateSharesUnified({
   const delta = newShares - currentShares;
 
   if (!demo && userId && userId > 0 && stockId && delta !== 0) {
-    const res = await fetch(`${API_BASE}/stock-transactions`, {
+    const res = await demoRequest(`${API_BASE}/stock-transactions`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', ...sessionHeaders() },
-      credentials: 'include',
+      headers: { 'Content-Type': 'application/json', ...{} },
+
       body: JSON.stringify({
         userId,
         stockId,
@@ -641,10 +641,9 @@ export async function removeStockUnified({
   const sym = symbol.trim().toUpperCase();
 
   if (!demo && userId && userId > 0 && stockId) {
-    const res = await fetch(`${API_BASE}/stocks/${stockId}`, {
+    const res = await demoRequest(`${API_BASE}/stocks/${stockId}`, {
       method: 'DELETE',
-      headers: sessionHeaders(),
-      credentials: 'include',
+      headers: {},
     });
     if (!res.ok) {
       let msg = `Server rejected stock deletion (HTTP ${res.status})`;

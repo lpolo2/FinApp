@@ -1,16 +1,13 @@
-import { downloadCsv } from '../common/csv-export';
-import { scenarioCsv } from './scenario-csv';
 import { AccountEditor } from './AccountEditor';
 import { Canvas } from './Canvas';
 import { CanvasToolbar } from './CanvasToolbar';
 import { RemovedNodesPanel } from './RemovedNodesPanel';
 import { restoreNodes } from './graph-workspace';
 import { ConnectionEditor } from './ConnectionEditor';
-import { lazy, Suspense, useState } from 'react';
+import { useState } from 'react';
 import { useSearchTarget, useSearchCommand, revealSearchElement } from '../search/SearchNavigation';
 import { CashFlowGroups } from './CashFlowGroups';
 import { cashFlowGroups } from './cash-flow-groups';
-const CsvImport = lazy(() => import('./import/CsvImport').then((m) => ({ default: m.CsvImport })));
 import type { GraphData, SimulationType } from '../common/finance';
 import type { useGraphEditing } from './useGraphEditing';
 import type { useScenarioGraph } from './useScenarioGraph';
@@ -22,7 +19,6 @@ export function WorkspaceCanvas({
   simulationGraph,
   model,
   onModelChange,
-  userId,
   onSimulate,
 }: {
   scenario: ReturnType<typeof useScenarioGraph>;
@@ -34,7 +30,6 @@ export function WorkspaceCanvas({
   userId: number;
   onSimulate: (type: SimulationType) => void;
 }) {
-  const [csvOpen, setCsvOpen] = useState(false);
   const [focusRevision, setFocusRevision] = useState(0);
   const [importNotice, setImportNotice] = useState('');
   const target = useSearchTarget('graph');
@@ -58,7 +53,6 @@ export function WorkspaceCanvas({
     reportCenter,
     selected,
     setSelected,
-    importRef,
     travel,
     selectAccount,
     selectEdge,
@@ -113,8 +107,7 @@ export function WorkspaceCanvas({
       setFocusRevision((n) => n + 1);
       setImportNotice(`Selected ${group.name} · ${group.ids.length} nodes.`);
     } else if (target.kind === 'section') {
-      if (target.section === 'import') setCsvOpen(true);
-      else if (target.section === 'removed') setShowArchive(true);
+      if (target.section === 'removed') setShowArchive(true);
       else if (['monte_carlo', 'markov', 'debt'].includes(target.section ?? '')) {
         onModelChange(target.section as SimulationType);
         setImportNotice(
@@ -173,8 +166,6 @@ export function WorkspaceCanvas({
         setEditingEdge(null);
         setPendingEdge(null);
       }}
-      onImport={() => importRef.current?.click()}
-      onExport={() => downloadCsv(scenarioCsv(graph), `finapp-scenario-${userId}.csv`)}
       onReset={reset}
       onAdd={() => {
         setSelectionIds([]);
@@ -277,29 +268,7 @@ export function WorkspaceCanvas({
           setFocusRevision((value) => value + 1);
         }}
         onSimulate={onSimulate}
-        onImport={() => setCsvOpen(true)}
       />
-      {csvOpen && (
-        <Suspense fallback={<p role="status">Opening spreadsheet review…</p>}>
-          <CsvImport
-            graph={graph}
-            onCommit={(next) => {
-              // Selected and framed all newly created nodes so a successful import was immediately visible.
-              const existing = new Set(graph.nodes.map((node) => node.id));
-              const added = next.nodes.filter((node) => !existing.has(node.id));
-              update(next);
-              selectGroup(added.map((node) => node.id));
-              setTool('select');
-              setFocusRevision((value) => value + 1);
-              const groups = cashFlowGroups({ nodes: added, edges: next.edges });
-              setImportNotice(
-                `Imported ${added.length} nodes in ${groups.length} cash-flow groups. All imported nodes are selected. Pan to explore, choose a group, or use Fit selection to see the full set.`,
-              );
-            }}
-            onClose={() => setCsvOpen(false)}
-          />
-        </Suspense>
-      )}
       {importNotice && (
         <p
           role="status"

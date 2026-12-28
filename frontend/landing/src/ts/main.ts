@@ -1,11 +1,3 @@
-import { endSession, finishLogout } from '../../../dashboard/src/common/session.js';
-
-// Returning here with Back ends the private workspace session, including bfcache restores.
-void endSession();
-window.addEventListener('pageshow', () => {
-  void endSession();
-});
-
 const storage = {
   // Treated theme persistence as optional so restricted browser storage did not
   // prevent public pages or authentication forms from loading.
@@ -195,60 +187,3 @@ document.querySelectorAll<HTMLButtonElement>('[data-preview]').forEach((button) 
     }
   }),
 );
-
-export class AuthError extends Error {
-  constructor(
-    message: string,
-    public status: number,
-    public userId?: number,
-  ) {
-    super(message);
-  }
-}
-
-// Same-origin API: Express forwards requests to local Spring Boot.
-export async function authRequest(
-  path: string,
-  body: Record<string, string>,
-  signal?: AbortSignal,
-): Promise<{ message?: string; userId?: number; sessionToken?: string }> {
-  // Waited for any previous logout before creating a new login cookie, avoiding
-  // a delayed logout response clearing the session that had just been created.
-  await finishLogout();
-  const response = await fetch(`/api/v1/auth/${path}`, {
-    method: 'POST',
-    credentials: 'include',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(body),
-    signal: signal
-      ? AbortSignal.any([signal, AbortSignal.timeout(15000)])
-      : AbortSignal.timeout(15000),
-  });
-  let data: { message?: string; error?: string; userId?: number; sessionToken?: string } = {};
-  const contentType = response.headers.get('content-type') || '';
-  if (contentType.includes('application/json')) {
-    try {
-      data = await response.json();
-    } catch {
-      data = {};
-    }
-  } else {
-    const text = await response.text().catch(() => '');
-    data = { message: text || response.statusText };
-  }
-  if (!response.ok)
-    throw new AuthError(
-      data.message || data.error || 'The request could not be completed. Please try again.',
-      response.status,
-      data.userId,
-    );
-  return data;
-}
-export function formError(error: unknown): string {
-  return error instanceof TypeError ||
-    (error instanceof DOMException && error.name === 'TimeoutError')
-    ? 'Unable to reach FinApp. Check that the application is running and try again.'
-    : error instanceof Error
-      ? error.message
-      : 'Something went wrong. Please try again.';
-}

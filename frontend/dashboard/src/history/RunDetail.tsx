@@ -1,9 +1,7 @@
 import { useCurrency, CurrencyCode } from '../common/CurrencyContext';
 import { DebtRunResult } from './DebtRunResult';
-import { downloadCsv, simulationCsv } from '../common/csv-export';
 import { useState } from 'react';
 
-import { FeatureIcon } from '../common/FeatureIcon';
 import { ForecastChart } from '../simulation/ForecastChart';
 import { modelName } from './run-store';
 import type { SavedRun } from './run-store';
@@ -36,21 +34,7 @@ export function RunDetail({
             {new Date(run.summary.createdAt).toLocaleString()}
           </p>
         </div>
-        <button
-          className="history-button"
-          onClick={() =>
-            downloadCsv(
-              simulationCsv(
-                { ...run.result, inputs: run.inputs },
-                { title: run.summary.title, savedAt: run.summary.createdAt },
-              ),
-              `finapp-run-${run.summary.id}.csv`,
-            )
-          }
-        >
-          <FeatureIcon name="download" />
-          Export CSV
-        </button>
+        <></>
       </div>
       {run.summary.kind === 'debt' ? (
         <DebtRunResult result={run.result} />

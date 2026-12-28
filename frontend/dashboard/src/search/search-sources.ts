@@ -1,6 +1,6 @@
+import { demoRequest } from '../demo/request';
 import { API_BASE, parseGraph } from '../common/finance';
 import type { GraphData } from '../common/finance';
-import { sessionHeaders } from '../common/session';
 import { decryptFromDemoStorage } from '../budgeting/budget-crypto';
 import { resolveDemoTransactions } from '../budgeting/demo-budget';
 import { syncGraphNodesToRecurring } from '../budgeting/budgeting-bridge';
@@ -11,14 +11,7 @@ import {
   parseLocalHoldings,
 } from '../investing/portfolio';
 import { listRuns } from '../history/run-store';
-import { validArticle } from '../news/news-model';
-import {
-  articleEntries,
-  budgetEntries,
-  graphEntries,
-  runEntries,
-  stockEntries,
-} from './search-model';
+import { budgetEntries, graphEntries, runEntries, stockEntries } from './search-model';
 import type { SearchEntry } from './search-model';
 
 interface Owner {
@@ -36,9 +29,9 @@ export async function loadSearchSources(
     scope = `${demo ? 'demo' : 'user'}:${userId}`;
   const failed: string[] = [];
   const request = async (path: string) => {
-    const response = await fetch(`${API_BASE}/${path}`, {
-      headers: sessionHeaders(),
-      credentials: 'include',
+    const response = await demoRequest(`${API_BASE}/${path}`, {
+      headers: {},
+
       signal: AbortSignal.any([signal, AbortSignal.timeout(12000)]),
     });
     if (!response.ok) throw Error('Unavailable');
@@ -160,36 +153,6 @@ export async function loadSearchSources(
         stocks = body.data;
       }
       return stockEntries(stocks);
-    }),
-    run('News', async () => {
-      let saved: unknown = [];
-      try {
-        saved = JSON.parse(localStorage.getItem(`finapp-reading-list-v1:${scope}`) ?? '[]');
-      } catch {
-        /* Ignored unreadable reading-list metadata. */
-      }
-      const bookmarks = Array.isArray(saved) ? saved.filter(validArticle) : [];
-      let cached: unknown = [];
-      try {
-        cached = JSON.parse(localStorage.getItem('finapp-public-news-search-v1') ?? '[]');
-      } catch {
-        /* Retained saved headlines. */
-      }
-      const available = [
-        ...bookmarks,
-        ...(Array.isArray(cached) ? cached.slice(0, 240).filter(validArticle) : []),
-      ];
-      if (!signal.aborted) publish('News', articleEntries(available));
-      // Retained saved headlines when public feeds were unavailable without hiding the partial-source notice.
-      try {
-        const body = await request('market/news');
-        if (!Array.isArray(body.articles)) throw Error('Invalid headlines');
-        return articleEntries([...available, ...body.articles.filter(validArticle)]);
-      } catch {
-        // Searched saved and previously fetched headlines when the optional live feed was offline.
-        // Kept feed availability and retry controls in Financial News, rather than blocking workspace search.
-        return articleEntries(available);
-      }
     }),
     run('Saved runs', async () => {
       // Read every saved-summary page within the existing account quota, including results beyond the first twelve.

@@ -1,8 +1,4 @@
 /* Bounded the host to Google's supported width; retained the SDK's own hover and keyboard-focus states. */
-#google-signin-btn {
-  max-width: 400px;
-  margin-inline: auto;
-}
 
 /* Tightened public-page typography and spacing while preserving animated diagrams and decorative accents. */
 html {

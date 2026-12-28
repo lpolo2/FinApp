@@ -2,8 +2,7 @@ import { MonthlyPlanMotion } from '../common/WorkspaceAnimations';
 import { useCurrency, CurrencyCode } from '../common/CurrencyContext';
 import { lazy, Suspense, useEffect, useMemo } from 'react';
 import { type View } from '../common/finance';
-import { downloadCsv } from '../common/csv-export';
-import { overviewCsv, type overviewInsights } from '../common/overview-insights';
+import { type overviewInsights } from '../common/overview-insights';
 import { BudgetCompass } from '../common/OverviewGraphics';
 import { useOverviewBudgetSnapshot } from '../common/useOverviewBudgetSnapshot';
 import { revealSearchElement, useSearchTarget } from '../search/SearchNavigation';
@@ -108,13 +107,7 @@ export function OverviewBudgetDisplay({
             >
               {paused ? 'Resume motion' : 'Pause motion'}
             </button>
-            <button
-              className="ov-button"
-              type="button"
-              onClick={() => downloadCsv(overviewCsv(model), 'finapp-overview-snapshot.csv')}
-            >
-              Export snapshot CSV ↓
-            </button>
+            <></>
           </div>
         </div>
         <div className="ov-balance-visual ov-budget-visual">

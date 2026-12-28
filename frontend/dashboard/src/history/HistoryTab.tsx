@@ -9,8 +9,7 @@ import { RunCard } from './RunCard';
 import './history.css';
 import './history-redesign.css';
 import { HistoryOverview } from './HistoryGraphics';
-import { filterHistoryPage, historyPageCsv } from './history-insights';
-import { downloadCsv } from '../common/csv-export';
+import { filterHistoryPage } from './history-insights';
 import { useSearchTarget, useSearchCommand } from '../search/SearchNavigation';
 
 export default function HistoryTab({
@@ -130,19 +129,7 @@ export default function HistoryTab({
             >
               {paused ? 'Resume motion' : 'Pause motion'}
             </button>
-            <button
-              type="button"
-              className="history-button"
-              disabled={!filtered.length}
-              onClick={() =>
-                downloadCsv(
-                  historyPageCsv(filtered, data?.page ?? page, data?.total ?? 0),
-                  'finapp-history-page.csv',
-                )
-              }
-            >
-              Export page CSV ↓
-            </button>
+            <></>
           </div>
         </div>
         <div className="history-hero-summary">

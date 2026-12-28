@@ -1,27 +1,22 @@
 {
-  "name": "frontend-server",
+  "name": "finapp-portfolio-demo",
   "version": "1.0.0",
-  "description": "",
-  "main": "express.js",
+  "description": "Browser-only FinApp portfolio demo",
   "scripts": {
-    "in": "npm install --prefix ./landing && npm install --prefix ./dashboard && npm install",
-    "build": "npm run build --prefix ./landing && npm run build --prefix ./dashboard && cpy \"static/*\" \"build/landing/static/\"",
-    "dev": "npm run build && node express.js",
-    "test": "node --test test/*/*.test.js",
-    "format": "node scripts/format-source.mjs",
-    "format:check": "node scripts/format-source.mjs --check",
-    "test:node-graph:browser": "npm run build --prefix dashboard && node scripts/qa/node-graph-browser-audit.cjs",
-    "test:debt:browser": "npm run build --prefix dashboard && node scripts/qa/node-graph-browser-audit.cjs --debt-strategies"
+    "build": "node scripts/build-static.cjs",
+    "dev": "node scripts/preview-static.cjs",
+    "preview": "node scripts/preview-static.cjs",
+    "test": "node --test test/demo/*.test.cjs test/dashboard/finance.test.js test/dashboard/cash-flow.test.js test/dashboard/debt-comparison.test.js",
+    "lint": "npm run lint --prefix dashboard",
+    "check": "npm run build && npm test && npm run lint",
+    "test:browser": "node scripts/demo-browser-test.cjs",
+    "format": "prettier --write dashboard/src/demo landing/pages scripts/*.cjs",
+    "format:check": "prettier --check dashboard/src/demo landing/pages scripts/*.cjs"
   },
   "keywords": [],
   "type": "commonjs",
-  "dependencies": {
-    "express": "^5.2.1",
-    "express-rate-limit": "^8.7.1"
-  },
   "devDependencies": {
-    "cpy-cli": "^7.0.0",
-    "prettier": "3.9.10",
-    "prettier-plugin-java": "2.11.0"
-  }
+    "prettier": "3.9.10"
+  },
+  "private": true
 }

@@ -1,6 +1,5 @@
 import { useCurrency } from '../common/CurrencyContext';
 import { lazy, Suspense, useCallback, useMemo, useState } from 'react';
-import { parseScenarioCsv } from '../workspace/scenario-csv';
 import { OverspendingWarning } from '../common/OverspendingWarning';
 import { scopeGraph } from '../workspace/graph-workspace';
 import { planGraph } from '../workspace/cash-flow-groups';
@@ -9,7 +8,7 @@ import { DashboardTab } from './DashboardTab';
 import { loadSimulationDefaults, simulationSettingsKey } from '../simulation/simulationPreferences';
 import type { UserProfile } from './SettingsTab';
 import type { OverviewLayout } from '../common/overview-layout';
-import { parseGraph, totals } from '../common/finance';
+import { totals } from '../common/finance';
 import type { SimulationType, View } from '../common/finance';
 import { useScenarioGraph } from '../workspace/useScenarioGraph';
 import { useGraphEditing } from '../workspace/useGraphEditing';
@@ -95,7 +94,7 @@ export function GraphWorkspace({
   const [connections, setConnections] = useState(false);
   const [simType, setSimType] = useState<SimulationType | null>(null);
   const editor = useGraphEditing(scenario, view, simType);
-  const { importRef, setSelected, selectionIds, selectEdge } = editor;
+  const { selectionIds, selectEdge } = editor;
   const [model, setModel] = useState<SimulationType>(
     () => loadSimulationDefaults(userId, demo).model,
   );
@@ -158,32 +157,7 @@ export function GraphWorkspace({
           />
         )}
       {/* Kept scenario imports with the graph editor. */}
-      {view === 'graph' && (
-        <input
-          ref={importRef}
-          type="file"
-          className="sr-only"
-          accept=".csv,text/csv,.json,application/json"
-          aria-label="Import scenario file"
-          onChange={async (e) => {
-            const file = e.target.files?.[0];
-            if (!file) return;
-            try {
-              if (file.size > 2000000) throw new Error('Choose a scenario file smaller than 2 MB.');
-              const text = await file.text();
-              update(
-                file.name.toLowerCase().endsWith('.csv')
-                  ? parseScenarioCsv(text)
-                  : parseGraph(JSON.parse(text)),
-              );
-              setSelected(null);
-            } catch (err) {
-              setError((err as Error).message);
-            }
-            e.target.value = '';
-          }}
-        />
-      )}
+      {view === 'graph' && <></>}
       {view !== 'ai' && error && (
         <div
           className="p-[12px_16px] text-xs rounded-lg mb-3.5 flex gap-3.5 items-center justify-between leading-[1.6] bg-(--ui-surface-331d2b) text-(--ui-text-fda4af) border border-(--ui-border-743247)"
@@ -220,7 +194,7 @@ export function GraphWorkspace({
         <Suspense
           fallback={
             <div className="py-17.5 px-6 text-center text-(--ui-text-8d9fba) text-xs" role="status">
-              Loading AI Coach…
+              Loading Scenario guide…
             </div>
           }
         >

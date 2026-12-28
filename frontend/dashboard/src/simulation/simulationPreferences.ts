@@ -33,7 +33,7 @@ export function normalizeSimulationDefaults(raw?: Partial<SimulationDefaults>): 
   ) as Record<SimulationField, number>;
   return {
     ...fields,
-    marketSource: raw?.marketSource === 'manual' ? 'manual' : 'historical',
+    marketSource: 'manual',
     returnMode: raw?.returnMode === 'observed' ? 'observed' : 'forward',
     strategy: raw?.strategy === 'snowball' ? 'snowball' : 'avalanche',
     model: raw?.model === 'markov' || raw?.model === 'debt' ? raw.model : 'monte_carlo',

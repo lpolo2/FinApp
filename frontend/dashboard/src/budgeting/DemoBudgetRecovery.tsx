@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { downloadCsv } from '../common/csv-export';
 
 // Preserved unreadable records and exposed recovery actions before allowing another budget write.
 export function DemoBudgetRecovery({
@@ -31,22 +30,7 @@ export function DemoBudgetRecovery({
         <button type="button" className="bd-button" disabled={busy} onClick={() => void onRetry()}>
           Retry saved budget
         </button>
-        <button
-          type="button"
-          className="bd-button"
-          onClick={() =>
-            downloadCsv(
-              [
-                ['Format', 'FinApp demo budget recovery v1'],
-                ['Storage key', recovery.storageKey],
-                ['Saved value', recovery.raw],
-              ],
-              'finapp-demo-budget-recovery.csv',
-            )
-          }
-        >
-          Download recovery copy CSV
-        </button>
+        <></>
         {!confirming ? (
           <button
             type="button"

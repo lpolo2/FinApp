@@ -1,3 +1,4 @@
+import { demoRequest } from '../demo/request';
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import {
   area,
@@ -15,7 +16,6 @@ import {
 import type { D3ZoomEvent, ZoomBehavior, ZoomTransform } from 'd3';
 import { API_BASE } from '../common/finance';
 import { useCurrency } from '../common/CurrencyContext';
-import { downloadCsv } from '../common/csv-export';
 import {
   createTradingPriceFormatter,
   historyStats,
@@ -103,7 +103,7 @@ export function TradingChart({
           setData({ key, history: cached.history });
           return;
         }
-        const response = await fetch(
+        const response = await demoRequest(
           `${API_BASE}/market/${kind === 'crypto' ? 'crypto' : 'stocks'}/${encodeURIComponent(symbol)}/chart?period=${period}`,
           { signal: controller.signal },
         );
@@ -576,34 +576,10 @@ export function TradingChart({
             ? `${current?.adjusted ? 'Adjusted' : 'Available'} closing prices; intraday times are Eastern Time.`
             : 'Crypto dates are shown in UTC.'}{' '}
           {current?.fetchedAt ? `Fetched ${new Date(current.fetchedAt).toLocaleString()}. ` : ''}{' '}
-          {current?.stale ? 'Showing cached history while the provider is unavailable. ' : ''}Quotes
-          may be delayed. This chart does not execute trades.
+          {current?.stale ? 'Showing cached history while the provider is unavailable. ' : ''}
+          Fictional sample data. This chart does not execute trades.
         </p>
-        <button
-          type="button"
-          disabled={!stats || loading || !!error}
-          onClick={() =>
-            downloadCsv(
-              [
-                ['FinApp price history'],
-                ['Symbol', symbol],
-                ['Asset type', kind],
-                ['Period', period],
-                ['Currency', 'USD'],
-                ['Series', 'Closing prices; not trade executions'],
-                ['Fetched at', current?.fetchedAt ?? 'Unavailable'],
-                ['Adjusted', current?.adjusted ?? false],
-                ['Cached fallback', current?.stale ?? false],
-                [],
-                ['Timestamp', 'Close (USD)', '20-point average (USD)'],
-                ...points.map((point, index) => [point.date, point.close, sma[index]]),
-              ],
-              `finapp-${symbol}-${period}-prices.csv`,
-            )
-          }
-        >
-          Export chart CSV ↓
-        </button>
+        <></>
       </footer>
     </section>
   );

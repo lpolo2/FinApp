@@ -1,3 +1,4 @@
+import { demoRequest } from '../demo/request';
 import { useEffect, useState } from 'react';
 import { API_BASE } from '../common/finance';
 import { useCurrency } from '../common/CurrencyContext';
@@ -61,7 +62,7 @@ export function Diversification({ positions }: { positions: Position[] }) {
     // Waited briefly so typing shares does not send a request for every keystroke.
     const timer = window.setTimeout(async () => {
       try {
-        const response = await fetch(
+        const response = await demoRequest(
           `${API_BASE}/market/diversification?holdings=${encodeURIComponent(query)}`,
           { signal: AbortSignal.any([controller.signal, AbortSignal.timeout(20_000)]) },
         );

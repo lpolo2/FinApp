@@ -25,7 +25,6 @@ export function useGraphEditing(
     spawnCenter.current = center;
   }, []);
   const [selected, setSelected] = useState<GraphNode | null>(null);
-  const importRef = useRef<HTMLInputElement>(null);
   const travel = useCallback(
     (direction: 'undo' | 'redo') => {
       setHistory((current) => travelGraph(current, direction));
@@ -195,7 +194,6 @@ export function useGraphEditing(
     reportCenter,
     selected,
     setSelected,
-    importRef,
     travel,
     selectAccount,
     selectEdge,

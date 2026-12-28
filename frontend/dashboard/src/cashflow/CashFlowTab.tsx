@@ -1,9 +1,8 @@
 import { useCurrency, CurrencyCode } from '../common/CurrencyContext';
 import { useMemo, useState } from 'react';
 import { typeLabel, type GraphData, type View } from '../common/finance';
-import { downloadCsv } from '../common/csv-export';
 import { BudgetControls } from '../workspace/BudgetControls';
-import { cashFlowCsv, cashFlowModel } from './cash-flow-model';
+import { cashFlowModel } from './cash-flow-model';
 import { AllocationRing, CashWaterfall, MoneyRiver } from './CashFlowCharts';
 import './cash-flow.css';
 
@@ -90,13 +89,7 @@ export function CashFlowTab({
           >
             {paused ? 'Resume motion' : 'Pause motion'}
           </button>
-          <button
-            type="button"
-            className="cf-button"
-            onClick={() => downloadCsv(cashFlowCsv(model), 'finapp-cash-flow-plan.csv')}
-          >
-            Export plan CSV ↓
-          </button>
+          <></>
         </div>
       </header>
       <div className="cf-kpis cf-reveal" aria-label="Cash flow summary">

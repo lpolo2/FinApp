@@ -6,10 +6,9 @@ import { FinancialGoals } from '../investing/FinancialGoals';
 import type { Holding } from '../investing/portfolio';
 import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import { useSearchTarget, revealSearchElement } from '../search/SearchNavigation';
-import { overviewCsv, overviewInsights } from '../common/overview-insights';
+import { overviewInsights } from '../common/overview-insights';
 import type { OverviewLayout } from '../common/overview-layout';
 import { BalanceBridge, BudgetCompass } from '../common/OverviewGraphics';
-import { downloadCsv } from '../common/csv-export';
 const OverviewComposition = lazy(() => import('../common/OverviewComposition'));
 const OverviewBudgetDisplay = lazy(() =>
   import('./OverviewBudgetDisplay').then((m) => ({ default: m.OverviewBudgetDisplay })),
@@ -121,13 +120,7 @@ export function DashboardTab({
             >
               {paused ? 'Resume motion' : 'Pause motion'}
             </button>
-            <button
-              className="ov-button"
-              type="button"
-              onClick={() => downloadCsv(overviewCsv(model), 'finapp-overview-snapshot.csv')}
-            >
-              Export snapshot CSV ↓
-            </button>
+            <></>
           </div>
         </div>
         <div className="ov-balance-visual">
@@ -248,7 +241,7 @@ export function DashboardTab({
                 view: 'ai',
                 icon: '✧',
                 title: 'Compare scenarios',
-                hint: 'Compare assumptions with AI Coach',
+                hint: 'Compare assumptions with Scenario guide',
               },
             ].map((link) => (
               <button

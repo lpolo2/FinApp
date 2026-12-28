@@ -1,3 +1,4 @@
+import { demoRequest } from '../demo/request';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { API_BASE } from '../common/finance';
 import { instrumentKey, MAX_VISIBLE_MARKETS, parseWatchlist } from './market-desk-data';
@@ -8,7 +9,7 @@ import {
   type Instrument,
   type MarketSnapshot,
 } from './market-desk-model';
-const loader = createMarketLoader((url, options) => fetch(url, options), API_BASE);
+const loader = createMarketLoader((url, options) => demoRequest(url, options), API_BASE);
 interface DeskState {
   scope: string;
   key: string;

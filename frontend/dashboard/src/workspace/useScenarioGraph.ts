@@ -1,8 +1,8 @@
+import { demoRequest } from '../demo/request';
 import { useEffect, useMemo, useState } from 'react';
 import { API_BASE, activeGraph, parseGraph } from '../common/finance';
 import type { GraphData } from '../common/finance';
 import { newHistory, recordGraph } from './graph-workspace';
-import { clearSession, sessionHeaders } from '../common/session';
 import { notifyPulseUpdate } from '../pulse/pulse-events';
 
 export function useScenarioGraph(userId: number, demo: boolean) {
@@ -29,15 +29,10 @@ export function useScenarioGraph(userId: number, demo: boolean) {
     }
     (async () => {
       try {
-        const response = await fetch(`${API_BASE}/graph/${userId}`, {
+        const response = await demoRequest(`${API_BASE}/graph/${userId}`, {
           signal: controller.signal,
-          headers: sessionHeaders(),
+          headers: {},
         });
-        if (!demo && (response.status === 401 || response.status === 403)) {
-          clearSession();
-          location.replace('/login');
-          return;
-        }
         if (!response.ok)
           throw new Error(`We couldn’t load your accounts right now. Please try again.`);
         const body = await response.json();
@@ -71,7 +66,7 @@ export function useScenarioGraph(userId: number, demo: boolean) {
         localStorage.setItem(storageKey, JSON.stringify(valid));
         setStorageStatus('Scenario saved on this device');
       } catch {
-        setStorageStatus('Browser storage unavailable. Export your scenario to keep changes.');
+        setStorageStatus('Browser storage unavailable. Changes will last until this page closes.');
       }
       return true;
     } catch (err) {

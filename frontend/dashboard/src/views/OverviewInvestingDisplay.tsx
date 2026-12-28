@@ -1,14 +1,12 @@
+import { demoRequest } from '../demo/request';
 import { MonthlyPlanMotion } from '../common/WorkspaceAnimations';
 import { useCurrency, CurrencyCode } from '../common/CurrencyContext';
 import { lazy, Suspense, useEffect, useId, useMemo, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import { API_BASE, type View } from '../common/finance';
-import { downloadCsv } from '../common/csv-export';
-import { sessionHeaders } from '../common/session';
 import { revealSearchElement, useSearchTarget } from '../search/SearchNavigation';
 import {
   annualizedDividendTotal,
-  overviewCsv,
   summarizeHoldings,
   type overviewInsights,
 } from '../common/overview-insights';
@@ -122,7 +120,7 @@ export function OverviewInvestingDisplay({
 
   useEffect(() => {
     const controller = new AbortController();
-    fetch(`${API_BASE}/market/stocks`, { signal: controller.signal })
+    demoRequest(`${API_BASE}/market/stocks`, { signal: controller.signal })
       .then((res) => (res.ok ? res.json() : []))
       .then((list) => {
         if (!controller.signal.aborted && Array.isArray(list)) {
@@ -148,9 +146,9 @@ export function OverviewInvestingDisplay({
       const controller = new AbortController();
       activeController = controller;
       try {
-        const res = await fetch(`${API_BASE}/stock-transactions`, {
-          headers: sessionHeaders(),
-          credentials: 'include',
+        const res = await demoRequest(`${API_BASE}/stock-transactions`, {
+          headers: {},
+
           signal: controller.signal,
         });
         if (!res.ok) return;
@@ -250,7 +248,7 @@ export function OverviewInvestingDisplay({
     setSearchingStock(true);
     setSearchError('');
     try {
-      const res = await fetch(`${API_BASE}/market/stocks/${encodeURIComponent(sym)}`, {
+      const res = await demoRequest(`${API_BASE}/market/stocks/${encodeURIComponent(sym)}`, {
         signal: AbortSignal.any([controller.signal, AbortSignal.timeout(14000)]),
       });
       const body = await res.json().catch(() => null);
@@ -321,13 +319,7 @@ export function OverviewInvestingDisplay({
             >
               {paused ? 'Resume motion' : 'Pause motion'}
             </button>
-            <button
-              className="ov-button"
-              type="button"
-              onClick={() => downloadCsv(overviewCsv(model), 'finapp-overview-snapshot.csv')}
-            >
-              Export snapshot CSV ↓
-            </button>
+            <></>
           </div>
         </div>
 

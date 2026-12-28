@@ -56,7 +56,7 @@ export function WorkspaceIntro({
                       : view === 'ai'
                         ? 'Stress-test a scenario and ask questions about your results.'
                         : demo
-                          ? 'Personalize this demo’s display name and appearance.'
+                          ? 'Adjust appearance and educational model preferences.'
                           : 'Manage your profile, appearance, balances, and simulation defaults.'}
           </p>
         </div>

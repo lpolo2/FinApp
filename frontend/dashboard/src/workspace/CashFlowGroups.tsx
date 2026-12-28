@@ -14,7 +14,6 @@ export function CashFlowGroups({
   onUpdate,
   onSelect,
   onSimulate,
-  onImport,
   selectionIds,
   simulationGraph,
   model,
@@ -28,7 +27,6 @@ export function CashFlowGroups({
   simulationGraph: GraphData;
   model: SimulationType;
   onModelChange: (type: SimulationType) => void;
-  onImport: () => void;
 }) {
   const groups = useMemo(() => cashFlowGroups(graph), [graph]);
   const [includeAlternatives, setIncludeAlternatives] = useState(false);
@@ -119,9 +117,7 @@ export function CashFlowGroups({
             group to bring it into view or run its own forecast.
           </p>
         </div>
-        <button className={button} onClick={onImport}>
-          Import spreadsheet CSV
-        </button>
+        <></>
       </div>
       <CashFlowGroupPicker
         groups={groups}

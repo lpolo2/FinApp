@@ -99,7 +99,7 @@ export function CurrencyNotice() {
       {unavailable
         ? `${requestedCurrency} exchange rate unavailable. Showing USD until a valid rate is fetched.`
         : `Displaying ${currency} using the ${stale ? 'last available' : 'last fetched'} rate: ${rate.toLocaleString('en-US', { maximumSignificantDigits: 8 })} per USD${asOf ? ` · fetched ${fetchedTime(asOf)}` : ''}.`}{' '}
-      Inputs, saved records and CSV exports remain USD.
+      Inputs, saved records and saved records remain USD.
     </p>
   );
 }

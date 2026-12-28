@@ -1,5 +1,4 @@
 import { useCurrency } from '../common/CurrencyContext';
-import { downloadCsv, type CsvRows } from '../common/csv-export';
 import { memo } from 'react';
 import {
   Bar,
@@ -28,40 +27,7 @@ export const ForecastInsights = memo(function ForecastInsights({
     points = forecast[mode] ?? [];
   const final = points.at(-1),
     bins = forecast.ending_distribution ?? [];
-  const csv = () => {
-    // Exported raw numerical audit columns with explicit units so a chart's
-    // purchasing-power values were not mistaken for nominal annual cash flows.
-    const rows: CsvRows = [
-      [
-        'year',
-        `p10_${realDollars ? 'real' : 'nominal'}_usd`,
-        'p50_same_units',
-        'p90_same_units',
-        'cashflow_reference_same_units',
-        'gross_income_nominal_usd',
-        'tax_nominal_usd',
-        'living_costs_nominal_usd',
-        'debt_payments_nominal_usd',
-        'debt_remaining_nominal_usd',
-      ],
-    ];
-    for (const point of points) {
-      const flow = forecast.yearly_cashflow?.find((row) => row.year === point.year);
-      rows.push([
-        point.year,
-        point.p10,
-        point.p50,
-        point.p90,
-        point.reference,
-        flow?.income ?? 0,
-        flow?.taxes ?? 0,
-        flow?.expenses ?? 0,
-        flow?.debt_payments ?? 0,
-        flow?.debt_remaining ?? '',
-      ]);
-    }
-    downloadCsv(rows, `finapp-${mode}-audit.csv`);
-  };
+
   return (
     <div>
       {/* Reported Monte Carlo sampling uncertainty separately from real-world forecast uncertainty. */}
@@ -220,12 +186,7 @@ export const ForecastInsights = memo(function ForecastInsights({
             Cash flows and loan balances below are nominal. Forecast values use the chart’s selected
             dollar basis.
           </p>
-          <button
-            className="inline-flex items-center justify-center gap-1.75 whitespace-nowrap border border-(--ui-border-344056) rounded-[7px] px-3.25 py-2.25 bg-(--ui-surface-182131) hover:bg-(--ui-surface-hover-232f43) hover:border-(--ui-border-65738c) text-[11px] font-medium min-h-8.5 cursor-pointer text-text"
-            onClick={csv}
-          >
-            Export audit CSV ↓
-          </button>
+          <></>
         </div>
         <div className="max-h-90 overflow-auto">
           <table className="w-full border-collapse text-[10px] whitespace-nowrap">

@@ -1,3 +1,4 @@
+import { demoRequest } from '../demo/request';
 import { useCurrency } from '../common/CurrencyContext';
 import { useEffect, useState } from 'react';
 import {
@@ -53,7 +54,7 @@ export function MarketPriceChart({
           setData(saved.data);
           return;
         }
-        const response = await fetch(
+        const response = await demoRequest(
           `${API_BASE}/market/${kind === 'stock' ? 'stocks' : 'context'}/${encodeURIComponent(symbol)}/chart?period=${period}`,
           {
             signal: AbortSignal.any([controller.signal, AbortSignal.timeout(14000)]),
@@ -165,8 +166,7 @@ export function MarketPriceChart({
         {period === '1d'
           ? 'Latest available trading session · 5-minute bars · times in Eastern Time (ET).'
           : `${period === '1mo' ? 'Last calendar month' : period === '1y' ? 'Last year' : 'Last five years'} through the latest available close · daily adjusted closing prices.`}{' '}
-        Adjusted prices account for splits and distributions. Data may be delayed; this is not a
-        live quote.
+        This is a fictional sample chart, not a live quote or historical market record.
       </p>
       <div
         // Identified the shared market plot for a white-paper finish in the light theme.

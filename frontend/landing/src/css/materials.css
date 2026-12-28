@@ -1,7 +1,7 @@
 @import '../../../shared/visual-tokens.css';
 
 /* Connected marketing and authentication to the same finishes as the dashboard,
-   leaving Google's independently rendered sign-in control untouched. */
+   using the same visual finish across public pages. */
 html:root {
   --background: var(--finish-base);
   --card: var(--finish-surface);

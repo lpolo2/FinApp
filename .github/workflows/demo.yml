@@ -1,0 +1,30 @@
+name: Public demo checks
+on:
+  pull_request:
+  push:
+    branches: [main, dev]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  static-demo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: |
+            frontend/package-lock.json
+            frontend/dashboard/package-lock.json
+            frontend/landing/package-lock.json
+      - run: npm ci --include=dev --prefix frontend
+      - run: npm ci --include=dev --prefix frontend/dashboard
+      - run: npm ci --include=dev --prefix frontend/landing
+      - run: npm run check --prefix frontend
+      - run: npm run test:browser --prefix frontend
+      - run: npm audit --prefix frontend --audit-level=high
+      - run: npm audit --prefix frontend/dashboard --audit-level=high
+      - run: npm audit --prefix frontend/landing --audit-level=high

@@ -1,14 +1,13 @@
 import { LedgerActivity } from '../common/WorkspaceAnimations';
 import { useCurrency } from '../common/CurrencyContext';
 
-import { downloadCsv } from '../common/csv-export';
 import type {
   getScenarioSalary,
   getScenarioDebts,
   getScenarioBudgetComparison,
 } from './budgeting-bridge';
 import type { Transaction, RecurringTransaction } from './types';
-import { budgetActivity, budgetActivityCsv, nextBudgetItems } from './budget-activity';
+import { budgetActivity, nextBudgetItems } from './budget-activity';
 import { BudgetMovementChart, BudgetSpendingChart } from './BudgetActivityCharts';
 import { budgetMonth } from './budget-validation';
 import { useMemo } from 'react';
@@ -108,18 +107,7 @@ export function BudgetSummaryCards(props: BudgetSummaryCardsProps) {
             >
               {props.paused ? 'Resume motion' : 'Pause motion'}
             </button>
-            <button
-              type="button"
-              className="bd-button"
-              onClick={() =>
-                downloadCsv(
-                  budgetActivityCsv(transactions, startDate, endDate, search),
-                  'finapp-budget-activity.csv',
-                )
-              }
-            >
-              Export activity CSV ↓
-            </button>
+            <></>
           </div>
         </div>
         <LedgerActivity
@@ -249,16 +237,8 @@ export function BudgetSummaryCards(props: BudgetSummaryCardsProps) {
             </button>
           )}
           <div className="bd-plan-actions">
-            {scenarioSalary.nodes.length > 0 && (
-              <button type="button" className="bd-button" onClick={props.onImportScenarioSalary}>
-                Import salary
-              </button>
-            )}
-            {scenarioDebts.nodes.length > 0 && (
-              <button type="button" className="bd-button" onClick={props.onImportScenarioDebts}>
-                Import loan payments
-              </button>
-            )}
+            {scenarioSalary.nodes.length > 0 && <></>}
+            {scenarioDebts.nodes.length > 0 && <></>}
           </div>
         </article>
         <article className="bd-panel">

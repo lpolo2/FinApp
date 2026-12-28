@@ -2,15 +2,12 @@ import { useCurrency, CurrencyCode } from '../common/CurrencyContext';
 
 import type { CoachComparison, CoachSettings } from './coach-engine';
 import { memo, useMemo, useState } from 'react';
-import { comparisonCsv, comparisonPoints, comparisonSummary } from './comparison-graphics';
-import { downloadCsv } from '../common/csv-export';
+import { comparisonPoints, comparisonSummary } from './comparison-graphics';
 const probability = (value: number) => `${(value * 100).toFixed(1)}%`;
 
 // Preserved real percentile paths while adding range bands, year exploration and goal-probability graphics.
 export const Comparison = memo(function Comparison({
   result,
-  settings,
-  description = '',
 }: {
   result: CoachComparison;
   settings?: CoachSettings & { volatility?: number };
@@ -61,15 +58,7 @@ export const Comparison = memo(function Comparison({
             {result.label} · Fixed simulated results in today’s <CurrencyCode />
           </p>
         </div>
-        <button
-          type="button"
-          className="ac-button"
-          onClick={() =>
-            downloadCsv(comparisonCsv(result, settings, description), 'finapp-coach-comparison.csv')
-          }
-        >
-          Export comparison CSV ↓
-        </button>
+        <></>
       </div>
       <div className="ac-outcome-cards">
         {[

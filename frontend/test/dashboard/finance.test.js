@@ -40,42 +40,9 @@ vm.runInNewContext(
   platformRuntime,
 );
 const platform = platformRuntime.module.exports;
-const sql = fs.readFileSync(
-  path.join(
-    __dirname,
-    '../../../java-backend/src/main/resources/db/migration/V2__Seed_archetypes.sql',
-  ),
-  'utf8',
-);
+const demoScenarios = require('../../dashboard/src/demo/scenarios.json');
 function demo(profile) {
-  const nodes = [
-    ...sql.matchAll(
-      /\((\d+),\s*(\d+),\s*'(INCOME|CHECKING|SAVINGS|INVESTMENT|DEBT|EXPENSE)',\s*'([^']+)',\s*([\d.]+),\s*([\d.]+)\)/g,
-    ),
-  ]
-    .filter((match) => Number(match[2]) === profile)
-    .map((match) => ({
-      id: match[1],
-      nodeType: match[3],
-      name: match[4],
-      amountOrBalance: Number(match[5]),
-      interestRateApr: Number(match[6]),
-    }));
-  const ids = new Set(nodes.map((node) => node.id));
-  const edges = [];
-  for (const block of sql.matchAll(/INSERT INTO node_edges \(([^)]+)\) VALUES\s*([\s\S]*?);/g)) {
-    for (const row of block[2].matchAll(/\((\d+),\s*(\d+),\s*([\d.]+)\)/g)) {
-      if (ids.has(row[1]) && ids.has(row[2]))
-        edges.push({
-          id: String(edges.length),
-          sourceNodeId: row[1],
-          targetNodeId: row[2],
-          monthlyFixedFlow: block[1].includes('percentage_flow') ? null : Number(row[3]),
-          percentageFlow: block[1].includes('percentage_flow') ? Number(row[3]) : null,
-        });
-    }
-  }
-  return finance.parseGraph({ nodes, edges });
+  return finance.parseGraph(demoScenarios[profile]);
 }
 const close = (actual, expected) =>
   assert.ok(Math.abs(actual - expected) < 0.00001, `${actual} did not match ${expected}`);

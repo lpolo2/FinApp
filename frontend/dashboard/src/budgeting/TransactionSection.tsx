@@ -4,7 +4,6 @@ import type { GraphData, GraphNode } from '../common/finance';
 
 import type { AccountOption, Transaction } from './types';
 import { TransactionModal } from './TransactionModal';
-import { AiAssetModal } from './AiAssetModal';
 import { FeatureIcon } from '../common/FeatureIcon';
 
 export interface TransactionSectionProps {
@@ -40,7 +39,6 @@ export function TransactionSection({
   onEdit,
   onDelete,
   showTransForm,
-  showAiAssetForm = false,
   editingTransId,
   transDraft,
   setTransDraft,
@@ -50,7 +48,6 @@ export function TransactionSection({
   graph,
   onSaveTrans,
   onCancelTrans,
-  onCancelAiAsset,
   hasActiveFilters = false,
 }: TransactionSectionProps) {
   const { dollars } = useCurrency();
@@ -85,9 +82,6 @@ export function TransactionSection({
       </header>
 
       {/* Kept estimates separate from the transaction draft and its save handler. */}
-      {showAiAssetForm && (
-        <AiAssetModal isOpen={showAiAssetForm} onCancel={onCancelAiAsset || onCancelTrans} />
-      )}
 
       {/* Transaction Form (Create / Edit) */}
       <TransactionModal

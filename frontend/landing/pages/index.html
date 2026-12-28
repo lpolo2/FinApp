@@ -12,6 +12,14 @@
     <script src="/assets/theme-init.js"></script>
     <link rel="stylesheet" href="/assets/styles.css" />
     <link rel="icon" type="image/svg+xml" href="/static/finapp-circle.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="FinApp | Interactive portfolio demo" />
+    <meta
+      property="og:description"
+      content="Explore fictional financial scenarios, interactive graphs, budgeting, and educational forecasts. No account needed."
+    />
+    <meta property="og:image" content="/static/social-preview.png" />
+    <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body class="marketing bg-background text-text font-sans text-sm leading-[1.6] min-w-[320px] m-0">
     <a
@@ -59,9 +67,9 @@
         <div class="flex gap-2.5 max-xs:gap-1.5 items-center max-mob:ml-auto">
           <a
             class="inline-flex items-center justify-center gap-3.5 min-h-9.75 max-xs:min-h-8.5 border border-transparent bg-transparent text-foreground py-2.5 px-4 max-xs:py-2 max-xs:px-2.5 rounded-lg text-xs max-xs:text-[11px] font-[550] whitespace-nowrap hover:text-text hover:bg-muted/50 transition-colors focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-[5px]"
-            href="/login"
+            href="/dashboard/"
             data-workspace-link
-            >Sign in</a
+            >Explore demo</a
           ><a
             class="inline-flex items-center justify-center gap-3.5 min-h-9.75 max-xs:min-h-8.5 border border-primary bg-primary text-primary-fg py-2.5 px-4 rounded-lg text-xs font-[550] whitespace-nowrap hover:brightness-[1.08] transition-all max-xs:hidden focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-[5px]"
             href="/dashboard/?demo=true&profile=2"
@@ -143,8 +151,8 @@
               >Open demo <span aria-hidden="true">↗</span></a
             ><a
               class="inline-flex items-center justify-center gap-3.5 min-h-12 max-nav:min-h-9.75 max-xs:min-h-11.25 py-3.25 px-5 max-nav:py-3 max-nav:px-3.75 max-xs:py-3 max-xs:px-3.5 max-xs:gap-2 text-[13px] max-nav:text-xs max-xs:text-[11px] font-[550] whitespace-nowrap rounded-lg border border-border bg-card text-text hover:bg-muted hover:border-foreground transition-colors focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-[5px]"
-              href="/registration"
-              >Create an account</a
+              href="/dashboard/"
+              >Explore demo</a
             >
           </div>
           <!-- Grouped each demo note so wrapped text retained its spacing on narrow screens. -->
@@ -733,9 +741,8 @@
               Where are my scenario edits saved?
             </summary>
             <p class="text-sm leading-[1.85] text-foreground mt-3.5 max-w-127.5 m-0">
-              Scenario edits are saved in this browser on this device, separately for each profile.
-              Export a scenario CSV to back up your work or move it to another device. Creating an
-              account does not yet sync scenario edits between devices.
+              Explore fictional scenarios and save changes in this browser. Use Reset demo to
+              restore the sample data. File transfers are unavailable in this showcase.
             </p>
           </details>
           <details class="border-b border-border py-4.25 first:border-t">
@@ -745,17 +752,16 @@
               Are forecasts guaranteed or based on live prices?
             </summary>
             <p class="text-sm leading-[1.85] text-foreground mt-3.5 max-w-127.5 m-0">
-              No. Monte Carlo and Markov regime simulations use cached market history when
-              available, or clearly labeled fallback assumptions. You can adjust the forward return,
-              tax estimate, and inflation. The results describe possibilities, not guaranteed
-              returns or financial advice.
+              Forecasts use a simplified browser model and editable assumptions. Prices and rates
+              are illustrative sample data. Results are educational possibilities, not financial
+              advice or guarantees.
             </p>
           </details>
           <details class="border-b border-border py-4.25 first:border-t">
             <summary
               class="cursor-pointer text-[15px] max-xs:text-sm font-medium list-none flex gap-4.5 justify-between items-center focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-[5px]"
             >
-              Can I try it before creating an account?
+              Can I explore without an account?
             </summary>
             <p class="text-sm leading-[1.85] text-foreground mt-3.5 max-w-127.5 m-0">
               Yes. All three demo profiles let you edit nodes, run simulations, and export scenarios
@@ -788,8 +794,8 @@
             >Open the demo ↗</a
           ><a
             class="inline-flex items-center justify-center gap-3.5 min-h-12 max-nav:min-h-9.75 max-xs:min-h-11.25 py-3.25 px-5 max-nav:py-3 max-nav:px-3.75 max-xs:py-3 max-xs:px-3.5 max-xs:gap-2 text-[15px] max-nav:text-sm max-xs:text-[11px] font-[550] whitespace-nowrap rounded-lg border border-border bg-card text-text hover:bg-muted hover:border-foreground transition-colors focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-[5px]"
-            href="/registration"
-            >Create an account</a
+            href="/dashboard/"
+            >Explore demo</a
           >
         </div>
       </section>
@@ -842,8 +848,7 @@
 
           <p class="footer-note">For financial planning and education.<br />All amounts in USD.</p>
           <div class="footer-utility">
-            <a href="mailto:meleja49@rowan.edu">Contact the team</a
-            ><a href="#main">Back to top <span aria-hidden="true">↑</span></a>
+            <a href="/scenarios">Explore sample scenarios</a>
           </div>
         </div>
       </div>

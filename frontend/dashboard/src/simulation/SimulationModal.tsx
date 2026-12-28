@@ -1,5 +1,5 @@
+import { demoRequest } from '../demo/request';
 import { useCurrency } from '../common/CurrencyContext';
-import { downloadCsv, simulationCsv } from '../common/csv-export';
 import type { SimulationDefaults } from './simulationPreferences';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
@@ -16,7 +16,6 @@ import type { GraphData, ScenarioAssumptions, SimulationType } from '../common/f
 import { ForecastChart } from './ForecastChart';
 import { ForecastInsights } from './ForecastInsights';
 import { SimulationGuide } from './SimulationGuide';
-import { sessionHeaders } from '../common/session';
 import type { projectedDividendFlows } from '../investing/portfolio';
 import { decryptFromDemoStorage } from '../budgeting/budget-crypto';
 import type { RecurringTransactionItem } from '../budgeting/budgeting-bridge';
@@ -82,9 +81,7 @@ export function SimulationModal({
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [retry, setRetry] = useState(0);
-  const [marketSource, setMarketSource] = useState<'historical' | 'manual'>(
-    defaults?.marketSource ?? 'historical',
-  );
+  const [marketSource, setMarketSource] = useState<'historical' | 'manual'>('manual');
   const [returnMode, setReturnMode] = useState<'forward' | 'observed'>(
     defaults?.returnMode ?? 'forward',
   );
@@ -110,7 +107,7 @@ export function SimulationModal({
         const params = new URLSearchParams(window.location?.search || '');
         const isDemo = demo ?? params.get('demo') === 'true';
         const profile = userId || Number(params.get('profile')) || 1;
-        const uid = userId || Number(sessionStorage.getItem('finapp_user_id')) || 0;
+        const uid = userId || 0;
         if (isDemo) {
           const budgetKey = `finapp-budget-v1:demo:${profile}`;
           const raw = localStorage.getItem(budgetKey);
@@ -122,9 +119,9 @@ export function SimulationModal({
             setRecurringList(parsed.recurring);
           }
         } else if (uid) {
-          const res = await fetch(`${API_BASE}/recurring-transactions`, {
-            headers: sessionHeaders(),
-            credentials: 'include',
+          const res = await demoRequest(`${API_BASE}/recurring-transactions`, {
+            headers: {},
+
             signal: controller.signal,
           });
           if (res.ok) {
@@ -299,7 +296,7 @@ export function SimulationModal({
             percentage_flow: e.percentageFlow,
           })),
         };
-        const response = await fetch(`${API_BASE}/simulate`, {
+        const response = await demoRequest(`${API_BASE}/simulate`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(payload),
@@ -315,18 +312,18 @@ export function SimulationModal({
           );
         }
         if (data.model_version !== 3)
-          throw new Error('Restart FinApp to load the updated Python simulation model.');
+          throw new Error('The demo model could not be loaded. Reload the page.');
         if (
           !data.metrics ||
           !Array.isArray(simulationType === 'debt' ? data.debt?.avalanche : data[simulationType])
         )
-          throw new Error('The simulation server returned an unexpected result.');
+          throw new Error('The demo calculation returned an unexpected result.');
         if (!cancelled && !controller.signal.aborted) setForecast(data);
       } catch (err) {
         if (!cancelled && (!controller.signal.aborted || timedOut)) {
           setError(
             timedOut
-              ? 'The simulation took too long. Check the Python service and try again.'
+              ? 'The simulation took too long. Use a smaller scenario and try again.'
               : err instanceof Error
                 ? err.message
                 : 'Unable to reach the simulation service.',
@@ -492,7 +489,7 @@ export function SimulationModal({
                 onClick={onOpenCoach}
                 className="mb-4 cursor-pointer rounded-lg border border-border bg-surface px-3 py-2 text-xs font-medium text-active-text hover:bg-hover-bg"
               >
-                Compare assumptions in AI Coach
+                Compare assumptions in Scenario guide
               </button>
             )}
             {!!forecast?.warnings?.length && (
@@ -804,18 +801,7 @@ export function SimulationModal({
               onOpenHistory={onOpenHistory}
               strategy={strategy}
             />
-            <button
-              className="inline-flex items-center justify-center gap-1.75 whitespace-nowrap rounded-[7px] px-3.5 py-2.25 text-[11px] font-medium min-h-8.5 cursor-pointer bg-(--ui-surface-20293a) text-text border border-(--ui-border-37445c) hover:bg-(--ui-surface-hover-28354c) transition-colors disabled:opacity-45 disabled:cursor-not-allowed"
-              disabled={!forecast || loading || !!error}
-              onClick={() =>
-                downloadCsv(
-                  simulationCsv(forecast as unknown as Record<string, unknown>),
-                  `finapp-${simulationType}-${years}y.csv`,
-                )
-              }
-            >
-              Export results CSV ↓
-            </button>
+            <></>
           </div>
         </footer>
       </div>

@@ -9,6 +9,14 @@
     <script src="/assets/theme-init.js"></script>
     <link rel="stylesheet" href="/assets/styles.css" />
     <link rel="icon" type="image/svg+xml" href="/static/finapp-circle.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="FinApp | Interactive portfolio demo" />
+    <meta
+      property="og:description"
+      content="Explore fictional financial scenarios, interactive graphs, budgeting, and educational forecasts. No account needed."
+    />
+    <meta property="og:image" content="/static/social-preview.png" />
+    <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body class="marketing guide-page bg-background text-text font-sans">
     <a class="skip-link" href="#main">Skip to content</a>
@@ -53,9 +61,9 @@
         <div class="flex gap-2.5 max-xs:gap-1.5 items-center max-mob:ml-auto">
           <a
             class="inline-flex items-center justify-center gap-3.5 min-h-9.75 max-xs:min-h-8.5 border border-transparent bg-transparent text-foreground py-2.5 px-4 max-xs:py-2 max-xs:px-2.5 rounded-lg text-xs max-xs:text-[11px] font-[550] whitespace-nowrap hover:text-text hover:bg-muted/50 transition-colors focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-[5px]"
-            href="/login"
+            href="/dashboard/"
             data-workspace-link
-            >Sign in</a
+            >Explore demo</a
           ><a
             class="inline-flex items-center justify-center gap-3.5 min-h-9.75 max-xs:min-h-8.5 border border-primary bg-primary text-primary-fg py-2.5 px-4 rounded-lg text-xs font-[550] whitespace-nowrap hover:brightness-[1.08] transition-all max-xs:hidden focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-[5px]"
             href="/dashboard/?demo=true&profile=2"
@@ -103,148 +111,60 @@
         </div>
       </div>
     </header>
-    <main id="main" class="max-w-310 mx-auto px-8 max-xs:px-5">
-      <header class="guide-hero">
-        <nav class="breadcrumbs" aria-label="Breadcrumb">
-          <a href="/">Home</a><span aria-hidden="true">/</span
-          ><span>Frequently asked questions</span>
-        </nav>
-        <p class="eyebrow">FINAPP / FREQUENTLY ASKED QUESTIONS</p>
-        <h1>Frequently asked questions</h1>
-        <p class="guide-lead">Accounts, data storage and simulation results.</p>
-      </header>
-      <div class="faq-layout">
-        <aside class="faq-index" aria-label="Question categories">
-          <p class="eyebrow">ON THIS PAGE</p>
-          <a href="#faq-0">Getting started</a><a href="#faq-1">Saving and accounts</a
-          ><a href="#faq-2">Numbers and simulations</a
-          ><a class="guide-link" href="mailto:meleja49@rowan.edu">Contact the team ↗</a>
-        </aside>
-        <div>
-          <section id="faq-0" class="faq-group">
-            <h2>Getting started</h2>
-            <details>
-              <summary>Do I need an account or a bank connection?</summary>
-              <p>
-                No account is needed for the demo, and no bank connection is required. FinApp uses
-                manual entries, sample profiles, and spreadsheet and saved scenario imports. It does
-                not move real money, place trades, or connect to your bank.
-              </p>
-            </details>
-            <details>
-              <summary>Which demo should I choose?</summary>
-              <p>
-                Mid-Career Family is the default and shows income, bills, savings, investments, and
-                an auto loan together. Recent Grad emphasizes student debt and getting started. FIRE
-                Strategist emphasizes investing and a longer-term savings plan. Each uses the same
-                calculation engine.
-              </p>
-            </details>
-            <details>
-              <summary>How do I switch between light and dark?</summary>
-              <p>
-                Use the sun/moon control in the header. Your explicit choice is stored in this
-                browser and is restored when you reload or reopen a public page. Before a choice is
-                saved, the page follows your device preference. Restricted storage or private
-                browsing may limit how long the preference is retained. The dashboard uses the same
-                saved preference. Open Profile &amp; settings to change Appearance.
-              </p>
-            </details>
-          </section>
-          <!-- Distinguished saved account records from scenario drafts kept in the browser. -->
-          <section id="faq-1" class="faq-group">
-            <h2>Saving and accounts</h2>
-            <details>
-              <summary>Where does my work live?</summary>
-              <p>
-                Your Node Graph draft is saved in this browser. Export it as a scenario CSV file to
-                keep a backup or open it on another device. When signed in, your budgeting records
-                and stock holdings are saved to your FinApp account.
-              </p>
-            </details>
-            <details>
-              <summary>How do I verify my email?</summary>
-              <p>
-                Enter the six-digit verification code within 15 minutes. If it expires, request a
-                new one on the verification page. Check your spam folder if you don’t see the email.
-                If you closed the page, sign in to resume verification.
-              </p>
-            </details>
-            <details>
-              <summary>What happens if I close the tab or clear browser data?</summary>
-              <p>
-                Sign-in is tied to the current tab. Sign out or return to a public page to end the
-                private workspace session. Browser session restore can affect tab state. Graph
-                drafts remain saved independently of sign-in, but clearing site storage can remove
-                them. A scenario CSV export is the portable backup for your scenario.
-              </p>
-            </details>
-          </section>
-          <section id="faq-2" class="faq-group">
-            <h2>Numbers and simulations</h2>
-            <details>
-              <summary>Why does 0% investing still show a contribution?</summary>
-              <p>
-                The extra-investing slider applies only to money left after bills and planned
-                transfers. A scheduled investment connection can still contribute at 0% extra
-                investing. To model no new investment contributions, disable scheduled investment
-                transfers as well. Existing investments can still gain or lose value.
-              </p>
-            </details>
-            <details>
-              <summary>Does a zero contribution make every line fall?</summary>
-              <p>
-                No. A household can keep accumulating cash even when it makes no new investments. A
-                decline needs a reason, such as losses, inflation, or spending more than income. The
-                model does not force downward results merely because the contribution is zero.
-              </p>
-            </details>
-            <details>
-              <summary>What do P10, P50, and P90 mean?</summary>
-              <p>
-                They summarize the distribution of simulated outcomes at each year. P10 has about
-                10% of outcomes below it; P50 is the midpoint; P90 has about 90% below it. Results
-                can fall outside that band. The lines are neither guaranteed bounds nor three
-                individual market paths.
-              </p>
-            </details>
-            <details>
-              <summary>Are prices live and forecasts certain?</summary>
-              <p>
-                No. Market history is cached from a free provider. The dashboard reports the source,
-                dates, and fallback assumptions when history is unavailable. Stock charts show
-                historical adjusted prices, rather than live trading quotes. Forecasts are
-                educational possibilities and cannot guarantee investment results.
-              </p>
-            </details>
-            <details>
-              <summary>What is the difference between Monte Carlo and Markov?</summary>
-              <p>
-                Monte Carlo explores many possible return sequences, using historical blocks or
-                manual return assumptions. Markov adds persistent stronger and weaker market states
-                and their transitions. Both apply the same household budget rules. The How it works
-                page explains each model and its limits.
-              </p>
-            </details>
-            <details>
-              <summary>How is income tax calculated?</summary>
-              <p>
-                Gross pay is reduced by the effective percentage you choose, initially 20% for new
-                demo scenarios. This is an estimate, not a calculation of federal or state tax
-                brackets. When income is entered as take-home pay, the model does not subtract tax
-                again.
-              </p>
-            </details>
-          </section>
-        </div>
-      </div>
+    <main id="main">
+      <section class="guide-hero">
+        <p class="eyebrow">FINAPP DEMO</p>
+        <h1>Help center</h1>
+        <p>Explore fictional finances with no account or connection required.</p>
+      </section>
+      <section class="guide-section">
+        <details class="border-b border-border py-4">
+          <summary class="cursor-pointer text-lg">Is an account required?</summary>
+          <p class="text-foreground leading-relaxed mt-3">
+            No. Open the demo directly. All three profiles are fictional examples. There is no
+            registration, sign-in, bank connection, or account system.
+          </p>
+        </details>
+        <details class="border-b border-border py-4">
+          <summary class="cursor-pointer text-lg">Where do changes go?</summary>
+          <p class="text-foreground leading-relaxed mt-3">
+            Changes are saved only in this browser, separately for each sample profile. They are
+            never sent to a server. Use fictional values only. Clearing browser storage or pressing
+            Reset demo restores the samples.
+          </p>
+        </details>
+        <details class="border-b border-border py-4">
+          <summary class="cursor-pointer text-lg">Can I upload or download files?</summary>
+          <p class="text-foreground leading-relaxed mt-3">
+            No. This showcase has no file uploads, downloads, imports, or exports.
+          </p>
+        </details>
+        <details class="border-b border-border py-4">
+          <summary class="cursor-pointer text-lg">Are the prices live?</summary>
+          <p class="text-foreground leading-relaxed mt-3">
+            No. Stock charts, crypto prices and exchange rates are illustrative sample data. They
+            are provided only to explore the interface.
+          </p>
+        </details>
+        <details class="border-b border-border py-4">
+          <summary class="cursor-pointer text-lg">How do forecasts work?</summary>
+          <p class="text-foreground leading-relaxed mt-3">
+            A simplified educational model runs in your browser with editable assumptions. Monte
+            Carlo and Markov results describe hypothetical outcomes, not predictions or advice. Debt
+            payoff compares avalanche and snowball with the same payment budget.
+          </p>
+        </details>
+        <details class="border-b border-border py-4">
+          <summary class="cursor-pointer text-lg">Does this demo use AI or paid services?</summary>
+          <p class="text-foreground leading-relaxed mt-3">
+            No. The scenario guide compares local calculations. It does not call a language model,
+            market provider, or other API.
+          </p>
+        </details>
+      </section>
       <section class="guide-cta">
-        <div>
-          <p class="eyebrow">TRY FINAPP</p>
-          <h2>Try a sample scenario</h2>
-          <p>Open the Mid-Career Family demo without an account.</p>
-        </div>
-        <a class="primary-action" href="/dashboard/?demo=true&amp;profile=2">Explore the demo ↗</a>
+        <h2>Ready to explore?</h2>
+        <a class="guide-button" href="/dashboard/">Open the demo ↗</a>
       </section>
     </main>
     <footer class="public-footer border-t border-border bg-card">
@@ -295,8 +215,7 @@
 
           <p class="footer-note">For financial planning and education.<br />All amounts in USD.</p>
           <div class="footer-utility">
-            <a href="mailto:meleja49@rowan.edu">Contact the team</a
-            ><a href="#main">Back to top <span aria-hidden="true">↑</span></a>
+            <a href="/scenarios">Explore sample scenarios</a>
           </div>
         </div>
       </div>

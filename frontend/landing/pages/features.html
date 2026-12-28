@@ -12,6 +12,14 @@
     <script src="/assets/theme-init.js"></script>
     <link rel="stylesheet" href="/assets/styles.css" />
     <link rel="icon" type="image/svg+xml" href="/static/finapp-circle.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="FinApp | Interactive portfolio demo" />
+    <meta
+      property="og:description"
+      content="Explore fictional financial scenarios, interactive graphs, budgeting, and educational forecasts. No account needed."
+    />
+    <meta property="og:image" content="/static/social-preview.png" />
+    <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body class="marketing guide-page bg-background text-text font-sans">
     <a class="skip-link" href="#main">Skip to content</a>
@@ -56,9 +64,9 @@
         <div class="flex gap-2.5 max-xs:gap-1.5 items-center max-mob:ml-auto">
           <a
             class="inline-flex items-center justify-center gap-3.5 min-h-9.75 max-xs:min-h-8.5 border border-transparent bg-transparent text-foreground py-2.5 px-4 max-xs:py-2 max-xs:px-2.5 rounded-lg text-xs max-xs:text-[11px] font-[550] whitespace-nowrap hover:text-text hover:bg-muted/50 transition-colors focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-[5px]"
-            href="/login"
+            href="/dashboard/"
             data-workspace-link
-            >Sign in</a
+            >Explore demo</a
           ><a
             class="inline-flex items-center justify-center gap-3.5 min-h-9.75 max-xs:min-h-8.5 border border-primary bg-primary text-primary-fg py-2.5 px-4 rounded-lg text-xs font-[550] whitespace-nowrap hover:brightness-[1.08] transition-all max-xs:hidden focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-[5px]"
             href="/dashboard/?demo=true&profile=2"
@@ -106,276 +114,55 @@
         </div>
       </div>
     </header>
-    <main id="main" class="max-w-310 mx-auto px-8 max-xs:px-5">
-      <header class="guide-hero">
-        <nav class="breadcrumbs" aria-label="Breadcrumb">
-          <a href="/">Home</a><span aria-hidden="true">/</span><span>Features</span>
-        </nav>
-        <p class="eyebrow">FINAPP / FEATURES</p>
-        <h1>Features</h1>
-        <p class="guide-lead">
-          Financial accounts, budgeting and simulation tools in one workspace.
-        </p>
-      </header>
-      <nav class="guide-toc" aria-label="On this page">
-        <a href="#node-graph">Node Graph</a><a href="#monthly-budget">Budgeting</a
-        ><a href="#forecast-tools">Simulations</a>
-      </nav>
-      <section id="node-graph" class="guide-section">
-        <div class="guide-copy">
-          <p class="eyebrow">01 / NODE GRAPH</p>
-          <h2>Node Graph</h2>
-          <p>
-            A node represents one part of your finances: income, checking, savings, investments, a
-            debt, or an expense. Its connections describe how money is routed. Keeping both in the
-            same picture makes it easier to notice competing priorities.
-          </p>
-          <p>
-            Add a node, enter a balance or monthly amount, and connect it to a destination. Set a
-            connection to a fixed dollar amount or a percentage, then inspect the budget before
-            running a simulation.
-          </p>
-          <ul>
-            <li>Separate selection, pan, box-select, and connection tools.</li>
-            <li>Canvas-only fullscreen, zoom, fit view, and automatic layout.</li>
-            <li>
-              Undo and redo, recoverable removed nodes, spreadsheet import and scenario CSV export.
-            </li>
-            <li>Simulate the full graph or a selected set of nodes.</li>
-          </ul>
-        </div>
-        <figure class="diagram-panel">
-          <div class="diagram-heading">
-            <span class="status-dot"></span>One connected financial picture<span
-              class="diagram-badge"
-              >EXPLAINED</span
-            >
-          </div>
-          <svg
-            viewBox="0 0 550 300"
-            role="img"
-            aria-label="Family income connected to checking, investments, expenses and debt"
-            class="block w-full h-auto overflow-visible"
-          >
-            <title>
-              Example nodes connecting income to checking, investments, expenses, and debt
-            </title>
-            <defs>
-              <marker
-                id="guide-arrow"
-                viewBox="0 -5 10 10"
-                refX="10"
-                markerWidth="5"
-                markerHeight="5"
-                orient="auto"
-              >
-                <path d="M0,-5L10,0L0,5" fill="#596a86" />
-              </marker>
-            </defs>
-            <g class="preview-edges" fill="none" marker-end="url(#guide-arrow)">
-              <path d="M160 150H205" />
-              <path d="M345 150C370 150 365 60 395 60" />
-              <path d="M345 150H395" />
-              <path d="M345 150C370 150 365 240 395 240" />
-            </g>
-            <g class="sample-node income" transform="translate(20,117)">
-              <rect width="140" height="66" rx="9" />
-              <text x="12" y="17" class="node-type">INCOME</text>
-              <text x="12" y="35" class="node-name">Monthly salary</text>
-              <text x="12" y="54" class="node-amount">$11,250</text>
-            </g>
-            <g class="sample-node checking" transform="translate(205,117)">
-              <rect width="140" height="66" rx="9" />
-              <text x="12" y="17" class="node-type">CHECKING</text>
-              <text x="12" y="35" class="node-name">Checking account</text>
-              <text x="12" y="54" class="node-amount">$6,200</text>
-            </g>
-            <g class="sample-node investment" transform="translate(395,27)">
-              <rect width="140" height="66" rx="9" />
-              <text x="12" y="17" class="node-type">INVESTMENT</text>
-              <text x="12" y="35" class="node-name">401(k)</text>
-              <text x="12" y="54" class="node-amount">$88,000</text>
-            </g>
-            <g class="sample-node expense" transform="translate(395,117)">
-              <rect width="140" height="66" rx="9" />
-              <text x="12" y="17" class="node-type">EXPENSE</text>
-              <text x="12" y="35" class="node-name">Living expenses</text>
-              <text x="12" y="54" class="node-amount">$4,600 /mo</text>
-            </g>
-            <g class="sample-node debt" transform="translate(395,207)">
-              <rect width="140" height="66" rx="9" />
-              <text x="12" y="17" class="node-type">DEBT</text>
-              <text x="12" y="35" class="node-name">Auto loan</text>
-              <text x="12" y="54" class="node-amount">$14,000</text>
-            </g>
-          </svg>
-          <figcaption>
-            Illustrative Family profile. Lines describe the movement of money; balances and monthly
-            amounts have different meanings.
-          </figcaption>
-        </figure>
+    <main id="main">
+      <section class="guide-hero">
+        <p class="eyebrow">EXPLORE THE SHOWCASE</p>
+        <h1>A financial sandbox</h1>
+        <p>Fictional sample profiles and local interactions, ready to explore.</p>
       </section>
-      <section id="monthly-budget" class="guide-section">
-        <div class="guide-copy">
-          <p class="eyebrow">02 / EVERYDAY MONEY</p>
-          <h2>Budgeting and cash flow</h2>
-          <p>
-            The Overview separates your monthly budget from your current assets and debts. The donut
-            chart lets you switch between these views so a loan balance is never confused with a
-            monthly loan payment.
-          </p>
-          <p>
-            Budgeting lets signed-in users manage income and expense records, accounts, categories,
-            and recurring entries. Occurrences turn a recurring plan into dated records. These
-            transactions record what happened, while your Node Graph shows your plan. Linked
-            recurring entries carry planned income and payments between the two.
-          </p>
-          <p>
-            Gross pay can be reduced by an editable effective tax estimate. Income entered as
-            take-home pay is not taxed again. Saving and investing are transfers between your
-            accounts, rather than living costs.
-          </p>
+      <section class="guide-section">
+        <div class="guide-grid">
+          <article class="guide-card">
+            <h3>Overview</h3>
+            <p>Explore net worth, budget breakdowns, and fictional financial goals.</p>
+          </article>
+          <article class="guide-card">
+            <h3>Node Graph</h3>
+            <p>
+              Move, connect, add, remove and restore accounts. Edit the sample numbers and see the
+              effects.
+            </p>
+          </article>
+          <article class="guide-card">
+            <h3>Cash flow and budgeting</h3>
+            <p>Explore income, expenses, recurring schedules, and sample transactions.</p>
+          </article>
+          <article class="guide-card">
+            <h3>Investments</h3>
+            <p>
+              Try the watchlist, trading charts and currency controls using illustrative prices. No
+              trades reach a broker.
+            </p>
+          </article>
+          <article class="guide-card">
+            <h3>Educational forecasts</h3>
+            <p>
+              Run simplified browser calculations for Monte Carlo, regime changes, and debt payoff.
+              Save results locally.
+            </p>
+          </article>
+          <article class="guide-card">
+            <h3>Scenario guide</h3>
+            <p>
+              Compare a baseline scenario with changes in spending, growth, contributions or other
+              assumptions. No AI service is connected.
+            </p>
+          </article>
         </div>
-        <figure class="diagram-panel">
-          <div class="diagram-heading">
-            <span class="status-dot"></span>Follow the monthly money<span class="diagram-badge"
-              >EXPLAINED</span
-            >
-          </div>
-          <svg viewBox="0 0 560 340" role="img" aria-labelledby="budget-title budget-desc">
-            <title id="budget-title">Family monthly budget</title>
-            <desc id="budget-desc">
-              Gross income 11,250 dollars less tax 2,250, living costs 4,600 and loan payment 450
-              leaves 3,950 after bills. Of that, 1,100 is planned investing, 300 saving and 2,550
-              unassigned.
-            </desc>
-            <g class="chart-grid"><path d="M60 60H520M60 120H520M60 180H520M60 240H520" /></g>
-            <text x="32" y="32" class="diagram-label">$11,250 GROSS MONTHLY INCOME</text>
-            <rect x="32" y="55" width="496" height="46" rx="8" fill="var(--muted)" />
-            <rect x="32" y="55" width="99" height="46" rx="8" fill="var(--primary)" />
-            <rect x="131" y="55" width="203" height="46" fill="var(--blue)" />
-            <rect x="334" y="55" width="20" height="46" fill="var(--coral)" />
-            <rect x="354" y="55" width="174" height="46" rx="8" fill="var(--mint)" />
-            <g class="diagram-text">
-              <circle cx="42" cy="139" r="5" fill="var(--primary)" />
-              <text x="58" y="144">Estimated tax</text>
-              <text x="515" y="144" text-anchor="end">$2,250</text>
-              <circle cx="42" cy="177" r="5" fill="var(--blue)" />
-              <text x="58" y="182">Living costs</text>
-              <text x="515" y="182" text-anchor="end">$4,600</text>
-              <circle cx="42" cy="215" r="5" fill="var(--coral)" />
-              <text x="58" y="220">Required loan payment</text>
-              <text x="515" y="220" text-anchor="end">$450</text>
-              <circle cx="42" cy="253" r="5" fill="var(--mint)" />
-              <text x="58" y="258">After-bill surplus</text>
-              <text x="515" y="258" text-anchor="end">$3,950</text>
-            </g>
-            <text x="32" y="305" class="diagram-label">
-              $1,100 INVESTING · $300 SAVING · $2,550 UNASSIGNED
-            </text>
-          </svg>
-          <figcaption>
-            Mid-Career Family example with a 20% effective tax estimate. Values are monthly USD,
-            before extra investing.
-          </figcaption>
-        </figure>
       </section>
-      <section id="forecast-tools" class="guide-section">
-        <div class="guide-copy">
-          <p class="eyebrow">03 / SIMULATIONS</p>
-          <h2>Investment simulations</h2>
-          <p>
-            <strong>Monte Carlo Simulation</strong> runs many possible return sequences through the
-            same financial plan. Historical mode samples twelve-month blocks of monthly returns,
-            keeping some of the market patterns that occurred together.
-          </p>
-          <p>
-            <strong>Markov Regime Simulation</strong> models stronger and weaker market states and
-            the chance of remaining in, or switching between, them. Both models use the same
-            cash-flow rules so their differences reflect market paths.
-          </p>
-          <p>
-            Inspect percentiles, sample paths, the final-outcome distribution, and the year-by-year
-            audit. Change tax, investing, growth, inflation, and return assumptions to understand
-            what moves the result.
-          </p>
-          <a class="guide-link" href="/how-it-works#simulations">Read the simulation guide →</a>
-        </div>
-        <figure class="diagram-panel">
-          <div class="diagram-heading">
-            <span class="status-dot"></span>Possibilities, with room for uncertainty<span
-              class="diagram-badge"
-              >EXPLAINED</span
-            >
-          </div>
-          <svg viewBox="0 0 560 340" role="img" aria-labelledby="forecast-title forecast-desc">
-            <title id="forecast-title">A range of possible futures</title>
-            <desc id="forecast-desc">
-              An illustrative outcome band expands over time. Upper P90, median P50 and lower P10
-              are cross-sectional percentiles, not best and worst cases. The lower line crosses
-              zero.
-            </desc>
-            <g class="chart-grid"><path d="M52 65H525M52 130H525M52 195H525M52 260H525" /></g>
-            <path
-              d="M52 226C180 208 290 170 525 48L525 286C300 235 190 232 52 226Z"
-              fill="var(--primary)"
-              opacity=".12"
-            />
-            <path d="M52 226C180 208 290 170 525 48" class="chart-line" stroke="var(--primary)" />
-            <path d="M52 226C180 215 320 175 525 133" class="chart-line" stroke="var(--mint)" />
-            <path d="M52 226C190 232 300 235 525 286" class="chart-line" stroke="var(--coral)" />
-            <path d="M52 260H525" stroke="var(--foreground)" stroke-dasharray="4 5" />
-            <g class="diagram-label">
-              <text x="12" y="264">$0</text>
-              <text x="52" y="316">TODAY</text>
-              <text x="450" y="316">LATER YEARS</text>
-              <text x="485" y="36">P90</text>
-              <text x="485" y="120">P50</text>
-              <text x="485" y="278">P10</text>
-            </g>
-          </svg>
-          <figcaption>
-            Conceptual illustration, not a computed forecast. Actual results depend on your nodes,
-            selected market data, and assumptions; losses and negative net worth are possible.
-          </figcaption>
-        </figure>
-      </section>
-      <div class="guide-card-grid">
-        <article class="guide-card">
-          <span class="eyebrow">01</span>
-          <h3>Investment holdings</h3>
-          <p>
-            Search a ticker, enter shares, and inspect adjusted price history, annualized return,
-            and volatility when enough history is available. Historical prices are cached and are
-            not real-time trading quotes. Holdings do not automatically change the Node Graph
-            simulation.
-          </p>
-        </article>
-        <article class="guide-card">
-          <span class="eyebrow">02</span>
-          <h3>Debt repayment strategies</h3>
-          <p>
-            Compare avalanche, which targets the highest interest rate, with snowball, which targets
-            the smallest balance. The comparison keeps the same payment budget and reports balances
-            that remain unpaid at the end of the horizon.
-          </p>
-        </article>
-        <article class="guide-card">
-          <span class="eyebrow">03</span>
-          <h3>Editable assumptions and exports</h3>
-          <p>
-            Choose model inputs and inspect the data source. Export scenarios and simulation results
-            as CSV to keep a record of the assumptions and outcomes.
-          </p>
-        </article>
-      </div>
       <section class="guide-cta">
-        <div>
-          <p class="eyebrow">TRY FINAPP</p>
-          <h2>Try a sample scenario</h2>
-          <p>Open the Mid-Career Family demo without an account.</p>
-        </div>
-        <a class="primary-action" href="/dashboard/?demo=true&amp;profile=2">Explore the demo ↗</a>
+        <h2>Ready to explore?</h2>
+        <a class="guide-button" href="/dashboard/">Open the demo ↗</a>
       </section>
     </main>
     <footer class="public-footer border-t border-border bg-card">
@@ -426,8 +213,7 @@
 
           <p class="footer-note">For financial planning and education.<br />All amounts in USD.</p>
           <div class="footer-utility">
-            <a href="mailto:meleja49@rowan.edu">Contact the team</a
-            ><a href="#main">Back to top <span aria-hidden="true">↑</span></a>
+            <a href="/scenarios">Explore sample scenarios</a>
           </div>
         </div>
       </div>

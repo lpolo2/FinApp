@@ -18,8 +18,6 @@ export function CanvasToolbar({
   onArrange,
   onSelectAll,
   onRestore,
-  onImport,
-  onExport,
   onReset,
   onAdd,
   canvasAvailable = true,
@@ -42,8 +40,6 @@ export function CanvasToolbar({
   onArrange: () => void;
   onSelectAll: () => void;
   onRestore: () => void;
-  onImport: () => void;
-  onExport: () => void;
   onReset: () => void;
   onAdd: () => void;
   canvasAvailable?: boolean;
@@ -187,22 +183,8 @@ export function CanvasToolbar({
             <CanvasIcon name="restore" />
             Restore nodes <span className="ml-auto text-(--ui-text-8de3c8)">{removed}</span>
           </button>
-          <button
-            className="flex items-center gap-3 p-[11px_12px] border-0 rounded-[7px] w-full bg-transparent text-left text-xs text-(--ui-text-d3dfec) hover:bg-(--ui-surface-hover-2b3c51) cursor-pointer focus-visible:outline-2 focus-visible:outline-(--ui-border-9be5d0) focus-visible:outline-offset-2"
-            aria-label="Import scenario"
-            onClick={onImport}
-          >
-            <CanvasIcon name="import" />
-            Import scenario
-          </button>
-          <button
-            className="flex items-center gap-3 p-[11px_12px] border-0 rounded-[7px] w-full bg-transparent text-left text-xs text-(--ui-text-d3dfec) hover:bg-(--ui-surface-hover-2b3c51) cursor-pointer focus-visible:outline-2 focus-visible:outline-(--ui-border-9be5d0) focus-visible:outline-offset-2"
-            aria-label="Export scenario"
-            onClick={onExport}
-          >
-            <CanvasIcon name="export" />
-            Export scenario CSV
-          </button>
+          <></>
+          <></>
           <button
             className="flex items-center gap-3 p-[11px_12px] border-0 rounded-[7px] w-full bg-transparent text-left text-xs text-(--ui-text-d3dfec) hover:bg-(--ui-surface-hover-2b3c51) cursor-pointer focus-visible:outline-2 focus-visible:outline-(--ui-border-9be5d0) focus-visible:outline-offset-2 disabled:opacity-30 disabled:cursor-not-allowed"
             aria-label="Reset scenario"

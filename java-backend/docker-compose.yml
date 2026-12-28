@@ -1,5 +1,0 @@
-# Compatibility entry point: use the single canonical database configuration.
-# Run team shared deployments from the repository root with docker-compose.shared.yml.
-name: finapp
-include:
-  - ../docker-compose.yml

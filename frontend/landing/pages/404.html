@@ -12,6 +12,14 @@
     <script src="/assets/theme-init.js"></script>
     <link rel="stylesheet" href="/assets/styles.css" />
     <link rel="icon" type="image/svg+xml" href="/static/finapp-circle.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="FinApp | Interactive portfolio demo" />
+    <meta
+      property="og:description"
+      content="Explore fictional financial scenarios, interactive graphs, budgeting, and educational forecasts. No account needed."
+    />
+    <meta property="og:image" content="/static/social-preview.png" />
+    <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body class="marketing bg-background text-text font-sans">
     <a class="skip-link" href="#main">Skip to content</a><!-- Logo at the top left -->
@@ -56,9 +64,9 @@
         <div class="flex gap-2.5 max-xs:gap-1.5 items-center max-mob:ml-auto">
           <a
             class="inline-flex items-center justify-center gap-3.5 min-h-9.75 max-xs:min-h-8.5 border border-transparent bg-transparent text-foreground py-2.5 px-4 max-xs:py-2 max-xs:px-2.5 rounded-lg text-xs max-xs:text-[11px] font-[550] whitespace-nowrap hover:text-text hover:bg-muted/50 transition-colors focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-[5px]"
-            href="/login"
+            href="/dashboard/"
             data-workspace-link
-            >Sign in</a
+            >Explore demo</a
           ><a
             class="inline-flex items-center justify-center gap-3.5 min-h-9.75 max-xs:min-h-8.5 border border-primary bg-primary text-primary-fg py-2.5 px-4 rounded-lg text-xs font-[550] whitespace-nowrap hover:brightness-[1.08] transition-all max-xs:hidden focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-[5px]"
             href="/dashboard/?demo=true&profile=2"
@@ -140,7 +148,8 @@
       <p class="eyebrow">ERROR 404</p>
       <h1>Page not found</h1>
       <p>
-        The address may have changed, or the page may no longer exist. Use the links below to continue.
+        The address may have changed, or the page may no longer exist. Use the links below to
+        continue.
       </p>
       <div class="error-actions">
         <a class="primary-action bg-primary text-primary-fg" href="/">Go back to homepage</a
@@ -157,13 +166,22 @@
             <a class="footer-brand" href="/" aria-label="FinApp home"
               ><span aria-hidden="true"></span>FinApp</a
             >
-            <p class="footer-description">
-              Financial planning, cash-flow analysis and simulation.
-            </p>
+            <p class="footer-description">Financial planning, cash-flow analysis and simulation.</p>
           </div>
           <!-- Identified the student project without implying a university endorsement. -->
           <div class="footer-project" aria-label="A Rowan University software engineering project">
-            <svg class="footer-project-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg
+              class="footer-project-icon"
+              width="28"
+              height="28"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
               <path d="m3 9 9-5 9 5-9 5-9-5Z" />
               <path d="M7 11.2V16c3 2 7 2 10 0v-4.8M21 9v7" />
             </svg>
@@ -187,12 +205,9 @@
             Polo.
           </p>
 
-          <p class="footer-note">
-            For financial planning and education.<br />All amounts in USD.
-          </p>
+          <p class="footer-note">For financial planning and education.<br />All amounts in USD.</p>
           <div class="footer-utility">
-            <a href="mailto:meleja49@rowan.edu">Contact the team</a
-            ><a href="#main">Back to top <span aria-hidden="true">↑</span></a>
+            <a href="/scenarios">Explore sample scenarios</a>
           </div>
         </div>
       </div>

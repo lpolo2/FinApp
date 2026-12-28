@@ -190,8 +190,8 @@ export function CurrencyExchange() {
         </p>
       )}
       <p className="fx-disclosure">
-        Indicative Yahoo Finance quotes, checked about once a minute while the app is visible. This
-        calculator does not exchange money. Bank fees and spreads are not included.
+        Illustrative sample rates for exploring the interface. This calculator does not exchange
+        money. Bank fees and spreads are not included.
       </p>
       <div className="fx-table-scroll" tabIndex={0} aria-label="Scrollable foreign currency quotes">
         <table className="fx-table">

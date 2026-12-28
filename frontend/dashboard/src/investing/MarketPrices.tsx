@@ -1,3 +1,4 @@
+import { demoRequest } from '../demo/request';
 import { useEffect, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import { API_BASE, dollars } from '../common/finance';
@@ -91,7 +92,7 @@ function saveCoins(key: string, coins: string[]) {
 }
 
 async function fetchCoin(symbol: string, signal: AbortSignal): Promise<CryptoQuote> {
-  const response = await fetch(`${API_BASE}/market/crypto/${encodeURIComponent(symbol)}`, {
+  const response = await demoRequest(`${API_BASE}/market/crypto/${encodeURIComponent(symbol)}`, {
     signal: AbortSignal.any([signal, AbortSignal.timeout(15_000)]),
   });
   const body = await response.json().catch(() => null);
@@ -319,8 +320,8 @@ function ProfileMarketPrices({ storageKey }: { storageKey: string }) {
           <div className={LABEL}>CRYPTO</div>
           <h3 className={HEADING}>Your crypto list</h3>
           <p className={COPY}>
-            Yahoo Finance prices in US dollars, checked about once a minute. Add any coin by its
-            symbol and remove the ones you do not want.
+            Illustrative sample prices in US dollars. Try symbols and edit the sample watchlist. No
+            live market service is connected.
           </p>
         </div>
         <form

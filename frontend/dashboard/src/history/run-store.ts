@@ -1,7 +1,7 @@
+import { demoRequest } from '../demo/request';
 import { validDebtSnapshot } from './debt-snapshot';
 import { API_BASE } from '../common/finance';
 import { notifyPulseUpdate, runPulseKey } from '../pulse/pulse-events';
-import { sessionHeaders } from '../common/session';
 import type { SimulationResult } from '../simulation/simulation-types';
 
 export type RunKind = 'monte_carlo' | 'markov' | 'debt';
@@ -104,10 +104,10 @@ function readDemo(owner: RunOwner): SavedRun[] {
 }
 
 async function api<T>(path: string, options: RequestInit = {}): Promise<T> {
-  const response = await fetch(`${API_BASE}/simulation-runs${path}`, {
+  const response = await demoRequest(`${API_BASE}/simulation-runs${path}`, {
     ...options,
-    credentials: 'include',
-    headers: { 'Content-Type': 'application/json', ...sessionHeaders() },
+
+    headers: { 'Content-Type': 'application/json', ...{} },
   });
   if (!response.ok) {
     const body = await response.json().catch(() => null);
@@ -198,7 +198,7 @@ export async function saveRun(
     localStorage.setItem(key(owner), JSON.stringify([run, ...rows]));
   } catch {
     throw new Error(
-      'Browser storage is full or unavailable. Export this result or delete an older demo run.',
+      'Browser storage is full or unavailable. Delete an older demo run or reset this demo.',
     );
   }
   notifyPulseUpdate(runPulseKey(owner.userId, owner.demo));

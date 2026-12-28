@@ -3,7 +3,6 @@ import { useMemo, useState } from 'react';
 import type { GraphData, GraphNode } from '../common/finance';
 
 import { NumberField } from '../common/NumberField';
-import { AiAssetModal } from '../budgeting/AiAssetModal';
 import { filterPersonalAssets, normalizeSearchQuery } from '../budgeting/budgeting-filters';
 import { savePersonalAsset } from './personal-assets';
 
@@ -24,7 +23,7 @@ export function PersonalAssets({
   const { dollars } = useCurrency();
   const [editing, setEditing] = useState<string | null>(null);
   const [open, setOpen] = useState(false);
-  const [estimate, setEstimate] = useState(false);
+  const [, setEstimate] = useState(false);
   const [name, setName] = useState('');
   const [value, setValue] = useState('');
   const [growth, setGrowth] = useState('0');
@@ -160,31 +159,14 @@ export function PersonalAssets({
           <button className={button} disabled={!onUpdate} onClick={() => edit()}>
             Add asset
           </button>
-          <button
-            className={button}
-            disabled={!onUpdate}
-            onClick={() => {
-              setOpen(false);
-              setEstimate(!estimate);
-            }}
-          >
-            AI asset review
-          </button>
         </div>
       </header>
       <div className="rounded-xl border border-border bg-raised p-4 text-xs text-muted leading-relaxed mb-5">
         Included in Overview, Node Graph, and wealth simulations. Annual growth defaults to 0%;
         negative rates model depreciation. These assets are never automatically sold to pay bills.
-        Balances are saved with this scenario on this browser; export the scenario to keep a
-        portable copy. Avoid listing the same asset twice.
+        Balances are saved only in this browser. Use Reset demo to restore the samples. Avoid
+        listing the same asset twice.
       </div>
-      {estimate && (
-        <AiAssetModal
-          isOpen
-          onCancel={() => setEstimate(false)}
-          onSaveAsset={(assetName, amount) => save(assetName, amount, 0)}
-        />
-      )}
       {open && (
         <form
           className="rounded-xl border border-border bg-surface p-5 grid sm:grid-cols-3 gap-4 mb-5"

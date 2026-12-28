@@ -1,7 +1,7 @@
+import { demoRequest } from '../demo/request';
 import { lazy, Suspense, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { API_BASE } from '../common/finance';
 import { useCurrency } from '../common/CurrencyContext';
-import { downloadCsv } from '../common/csv-export';
 import {
   DEFAULT_WATCHLIST,
   MARKET_CATALOG,
@@ -166,7 +166,7 @@ export function MarketDesk({
     setSearchError('');
     const timer = window.setTimeout(async () => {
       try {
-        const response = await fetch(
+        const response = await demoRequest(
           `${API_BASE}/market/stocks/search?q=${encodeURIComponent(query.trim())}`,
           { signal: AbortSignal.any([controller.signal, AbortSignal.timeout(10000)]) },
         );
@@ -431,8 +431,8 @@ export function MarketDesk({
         <span>Fetched price history · not a live order book</span>
         <span>
           {MARKET_CATALOG.filter((i) => i.kind === 'stock').length} stock/fund suggestions ·{' '}
-          {MARKET_CATALOG.filter((i) => i.kind === 'crypto').length} crypto suggestions · more
-          through provider search
+          {MARKET_CATALOG.filter((i) => i.kind === 'crypto').length} crypto suggestions · more in
+          the sample catalog
         </span>
       </div>
       {notice && (
@@ -678,44 +678,7 @@ export function MarketDesk({
               </h3>
               <p>Watchlists track prices. They do not change your holdings.</p>
             </div>
-            <button
-              type="button"
-              disabled={!known.length}
-              onClick={() =>
-                downloadCsv(
-                  [
-                    ['FinApp watchlist / fetched 1M price history'],
-                    ['Amounts in USD; indicative fetched prices.'],
-                    [
-                      'Symbol',
-                      'Name',
-                      'Type',
-                      'Last USD close',
-                      '1M price change (%)',
-                      'Observation date',
-                      'Fetched UTC',
-                      'Cached',
-                    ],
-                    ...visibleItems.map((item) => {
-                      const s = snapshots[instrumentKey(item)];
-                      return [
-                        item.symbol,
-                        item.name,
-                        item.kind,
-                        s?.last,
-                        s?.change,
-                        s?.date,
-                        s ? new Date(s.fetchedAt).toISOString() : '',
-                        s?.stale ?? 'Unavailable',
-                      ];
-                    }),
-                  ],
-                  'finapp-watchlist.csv',
-                )
-              }
-            >
-              Export CSV ↓
-            </button>
+            <></>
           </div>
           <div className="md-watchlist-controls">
             <span>
@@ -805,9 +768,8 @@ export function MarketDesk({
           Explore supported markets <span>{MARKET_CATALOG.length} discovery suggestions</span>
         </summary>
         <p>
-          Search by company name or exact ticker for additional US-priced listings and USD crypto
-          pairs. The discovery list is a starting point, not a fixed whitelist. Availability depends
-          on the provider. Up to 24 watchlist symbols and 25 stock holdings are tracked per profile.
+          Explore fictional stock and crypto prices using company names or symbols. Up to 24 sample
+          watchlist symbols and 25 stock holdings are tracked per profile.
         </p>
         <div className="md-discovery-grid">
           {Object.entries(

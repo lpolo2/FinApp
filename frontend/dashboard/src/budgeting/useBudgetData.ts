@@ -1,3 +1,4 @@
+import { demoRequest } from '../demo/request';
 import {
   resolveDemoTransactions,
   presentationDemoLedger,
@@ -6,7 +7,6 @@ import {
 import { useState, useEffect, useCallback, useRef, useMemo, useLayoutEffect } from 'react';
 import type { GraphData } from '../common/finance';
 import { API_BASE, totals } from '../common/finance';
-import { sessionHeaders } from '../common/session';
 import {
   PORTFOLIO_UPDATED_EVENT,
   notifyPortfolioUpdated,
@@ -38,8 +38,7 @@ export function useBudgetData({
   demo,
   portfolioValue: propPortfolioValue,
 }: BudgetingTabProps) {
-  const sessionUserId =
-    Number(sessionStorage.getItem('finapp_user_id') || localStorage.getItem('finapp_user_id')) || 0;
+  const sessionUserId = 0;
   const userId = propUserId || sessionUserId;
   // Honored explicit account mode instead of treating an authenticated cookie session as a demo.
   const isDemo = demo ?? !userId;
@@ -94,7 +93,7 @@ export function useBudgetData({
     rate: number | null;
   } | null>(null);
 
-  // Debounce-fetch live market quote when typing ticker in stock form
+  // Debounce-demoRequest live market quote when typing ticker in stock form
   useEffect(() => {
     if (!showStockForm) return;
     if (editingStockId != null) return;
@@ -117,10 +116,9 @@ export function useBudgetData({
     // Debounced ticker edits before requesting a quote to avoid a request on every keystroke.
     const timer = setTimeout(async () => {
       try {
-        const res = await fetch(`${API_BASE}/market/stocks/${encodeURIComponent(sym)}`, {
+        const res = await demoRequest(`${API_BASE}/market/stocks/${encodeURIComponent(sym)}`, {
           signal: controller.signal,
-          headers: sessionHeaders(),
-          credentials: 'include',
+          headers: {},
         });
         if (res.ok) {
           const data = await res.json();
@@ -204,10 +202,9 @@ export function useBudgetData({
       const results = await Promise.allSettled(
         // Collected successful quotes even when an individual ticker request failed.
         tickers.map(async (ticker) => {
-          const res = await fetch(`${API_BASE}/market/stocks/${encodeURIComponent(ticker)}`, {
+          const res = await demoRequest(`${API_BASE}/market/stocks/${encodeURIComponent(ticker)}`, {
             ...(signal ? { signal } : {}),
-            headers: sessionHeaders(),
-            credentials: 'include',
+            headers: {},
           });
           if (!res.ok) throw new Error('Not found');
           const data = await res.json().catch(() => null);
@@ -233,14 +230,14 @@ export function useBudgetData({
           const sym = s.ticker.trim().toUpperCase();
           const livePrice = priceMap[sym];
           if (livePrice !== undefined && s.id && Number(s.lastPrice) !== livePrice) {
-            fetch(`${API_BASE}/stocks/${s.id}`, {
+            demoRequest(`${API_BASE}/stocks/${s.id}`, {
               ...(signal ? { signal } : {}),
               method: 'PUT',
               headers: {
                 'Content-Type': 'application/json',
-                ...sessionHeaders(),
+                ...{},
               },
-              credentials: 'include',
+
               body: JSON.stringify({
                 ticker: s.ticker,
                 companyName: s.companyName,
@@ -416,13 +413,13 @@ export function useBudgetData({
       activeLoad.current = controller;
       setRefreshing(true);
       try {
-        const headers = { ...sessionHeaders() };
+        const headers = { ...{} };
         let loadedStocks: Stock[] = [];
         const read = async <T>(path: string, apply: (data: T) => void | Promise<void>) => {
           if (controller.signal.aborted) return;
-          const response = await fetch(`${API_BASE}/${path}`, {
+          const response = await demoRequest(`${API_BASE}/${path}`, {
             headers,
-            credentials: 'include',
+
             signal: controller.signal,
           });
           if (controller.signal.aborted) return;
@@ -464,13 +461,13 @@ export function useBudgetData({
                 const path = existing
                   ? '/recurring-transactions/' + rule.id
                   : '/recurring-transactions';
-                const response = await fetch(API_BASE + path, {
+                const response = await demoRequest(API_BASE + path, {
                   method: existing ? 'PUT' : 'POST',
                   headers: {
                     'Content-Type': 'application/json',
-                    ...sessionHeaders(),
+                    ...{},
                   },
-                  credentials: 'include',
+
                   body: JSON.stringify(
                     existing
                       ? {
@@ -549,7 +546,7 @@ export function useBudgetData({
     };
   }, [userId, isDemo, loadData]);
 
-  // Synchronize stocks when prices are updated at login or page refresh
+  // Synchronize stocks when prices are updated in the sample portfolio
   useEffect(() => {
     const handlePortfolioUpdated = () => {
       if (isSelfUpdate.current) return;

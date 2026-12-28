@@ -5,14 +5,7 @@ import { WorkspaceSupport } from './common/WorkspaceSupport';
 import { useSidebarFit } from './common/useSidebarFit';
 import { useWorkspaceNavigation } from './settings/useWorkspaceNavigation';
 import type { View } from './common/finance';
-import { demoProfile, API_BASE } from './common/finance';
-import { endSession, sessionHeaders } from './common/session';
-import {
-  DEFAULT_DEMO_HOLDINGS,
-  notifyPortfolioUpdated,
-  parseLocalHoldings,
-  saveLocalHoldings,
-} from './investing/portfolio';
+import { demoProfile } from './common/finance';
 import { useTheme } from './common/useTheme';
 import {
   parseOverviewLayout,
@@ -27,10 +20,8 @@ import { SearchNavigation } from './search/SearchNavigation';
 import type { SearchDestination, SearchTarget } from './search/search-model';
 
 // Deferred the independent news desk and forecast library until their tabs were opened.
-const NewsTab = lazy(() => import('./news/NewsTab'));
 const HistoryTab = lazy(() => import('./history/HistoryTab'));
 // Deferred the SVG insight carousel without adding chart-library weight to the sidebar.
-const SidebarPulse = lazy(() => import('./pulse/SidebarPulse'));
 
 const DEMO_PROFILES: Record<number, UserProfile> = {
   1: { username: 'alex_grad', displayName: 'Alex Rivera (Recent Grad)', profilePicture: null },
@@ -53,38 +44,22 @@ const views: {
   { id: 'cashflow', label: 'Cash flow', icon: '⇄' },
   { id: 'budgeting', label: 'Budgeting', icon: '▤' },
   { id: 'investing', label: 'Investments', icon: '↗' },
-  { id: 'ai', label: 'AI Coach', icon: '✦' },
-  { id: 'news', label: 'Financial News', icon: '▧' },
+  { id: 'ai', label: 'Scenario guide', icon: '✦' },
   { id: 'history', label: 'Simulation History', icon: '◷' },
 ];
 export default function App() {
   const { theme, selectTheme } = useTheme();
   const params = new URLSearchParams(location.search);
-  const demo = params.get('demo') === 'true';
+  const demo = true;
   const initialDemoProfile = demoProfile(params.get('profile'));
-  const userId = Number(sessionStorage.getItem('finapp_user_id')) || 0;
-  // Scoped the selected demo profile independently from the signed-in user;
-  // the query parameter selected examples without changing account ownership.
-  const [profile, setProfile] = useState(demo ? initialDemoProfile : userId);
-  const layoutScope = `${demo ? 'demo' : 'user'}:${profile}`;
-  const layoutMutationRef = useRef(0);
-  const layoutSave = useRef<AbortController | null>(null);
-  useEffect(
-    () => () => {
-      // Invalidated layout saves when their profile scope was left or the app unmounted.
-      layoutMutationRef.current++;
-      layoutSave.current?.abort();
-    },
-    [layoutScope],
-  );
+  const [profile, setProfile] = useState(initialDemoProfile);
+  const layoutScope = 'demo:' + profile;
   const [overviewLayoutState, setOverviewLayoutState] = useState<{
     scope: string;
     layout: OverviewLayout;
   }>(() => ({
-    scope: `${demo ? 'demo' : 'user'}:${demo ? initialDemoProfile : userId}`,
-    layout: readSavedOverviewLayout(
-      `${demo ? 'demo' : 'user'}:${demo ? initialDemoProfile : userId}`,
-    ),
+    scope: 'demo:' + initialDemoProfile,
+    layout: readSavedOverviewLayout('demo:' + initialDemoProfile),
   }));
   const overviewLayout =
     overviewLayoutState.scope === layoutScope
@@ -111,173 +86,12 @@ export default function App() {
     document.addEventListener('pointerdown', closeOutside);
     return () => document.removeEventListener('pointerdown', closeOutside);
   }, [accountOpen]);
-  const [profileStatus, setProfileStatus] = useState<'loading' | 'ready' | 'error'>('loading');
-  const [profileRequest, retryProfile] = useState(0);
-  const [userProfile, setUserProfile] = useState<UserProfile>(() => {
-    if (demo) {
-      try {
-        const saved = localStorage.getItem(`finapp-demo-profile:${initialDemoProfile || 1}`);
-        if (saved) return { ...JSON.parse(saved), profilePicture: null };
-      } catch {}
-      return DEMO_PROFILES[initialDemoProfile || 1] || DEMO_PROFILES[2];
-    }
-    return {
-      id: userId,
-      username: 'user' + userId,
-      displayName: 'User ' + userId,
-      profilePicture: null,
-    };
-  });
-  useEffect(() => {
-    if (demo) {
-      try {
-        const saved = localStorage.getItem(`finapp-demo-profile:${profile}`);
-        if (saved) {
-          setUserProfile({ ...JSON.parse(saved), profilePicture: null });
-          return;
-        }
-      } catch {}
-      setUserProfile(DEMO_PROFILES[profile] || DEMO_PROFILES[2]);
-    } else if (userId) {
-      // Kept editing locked until the account fields were loaded successfully.
-      const controller = new AbortController();
-      const layoutEpochAtFetch = layoutMutationRef.current;
-      setProfileStatus('loading');
-      fetch(`${API_BASE}/users/me`, {
-        headers: sessionHeaders(),
-        credentials: 'include',
-        signal: controller.signal,
-      })
-        .then(async (res) => {
-          if (!res.ok) throw new Error('Profile could not be loaded.');
-          const { data } = await res.json();
-          if (controller.signal.aborted) return;
-          const serverLayout = parseOverviewLayout(data.overviewLayout);
-          const layoutUnchangedDuringFetch = layoutMutationRef.current === layoutEpochAtFetch;
-          if (layoutUnchangedDuringFetch) {
-            saveOverviewLayoutLocally(layoutScope, serverLayout);
-            setOverviewLayoutState({ scope: layoutScope, layout: serverLayout });
-          }
-          setUserProfile((current) => ({
-            id: data.id,
-            username: data.username,
-            email: data.email,
-            displayName: data.displayName || data.username,
-            profilePicture: data.profilePicture || null,
-            overviewLayout: layoutUnchangedDuringFetch ? serverLayout : current.overviewLayout,
-          }));
-          setProfileStatus('ready');
-        })
-        .catch(() => {
-          if (!controller.signal.aborted) setProfileStatus('error');
-        });
-      return () => controller.abort();
-    }
-  }, [demo, profile, userId, profileRequest, layoutScope]);
-  useEffect(() => {
-    if (!demo && !userId) location.replace('/login');
-    if (!demo && userId) {
-      fetch(`${API_BASE}/stocks/refresh-prices`, {
-        method: 'POST',
-        headers: sessionHeaders(),
-        credentials: 'include',
-      })
-        .then(() => {
-          notifyPortfolioUpdated();
-        })
-        .catch(() => {});
-    } else if (demo) {
-      const storageKey = `finapp-holdings-v1:demo:${initialDemoProfile || 1}`;
-      const rawStorage =
-        typeof localStorage !== 'undefined' ? localStorage.getItem(storageKey) : null;
-      const holdingsToRefresh =
-        rawStorage === null
-          ? DEFAULT_DEMO_HOLDINGS[initialDemoProfile || 1] || DEFAULT_DEMO_HOLDINGS[1]
-          : parseLocalHoldings(storageKey);
-      const tickers = Array.from(
-        new Set(holdingsToRefresh.map((h) => h.symbol.trim().toUpperCase())),
-      ).filter(Boolean);
-      if (tickers.length > 0) {
-        Promise.allSettled(
-          tickers.map(async (ticker) => {
-            const res = await fetch(`${API_BASE}/market/stocks/${encodeURIComponent(ticker)}`);
-            if (!res.ok) return null;
-            const data = await res.json().catch(() => null);
-            return data && typeof data.latest_price === 'number'
-              ? { ticker, price: data.latest_price }
-              : null;
-          }),
-        )
-          .then((results) => {
-            const priceMap: Record<string, number> = {};
-            results.forEach((r) => {
-              if (r.status === 'fulfilled' && r.value) {
-                priceMap[r.value.ticker] = r.value.price;
-              }
-            });
-            if (Object.keys(priceMap).length > 0) {
-              // Merged late quotes into current holdings so deleted positions stayed deleted.
-              const latestHoldings =
-                localStorage.getItem(storageKey) === null
-                  ? holdingsToRefresh
-                  : parseLocalHoldings(storageKey);
-              const updated = latestHoldings.map((h) => {
-                const p = priceMap[h.symbol.toUpperCase()];
-                return p !== undefined ? { ...h, lastPrice: p } : h;
-              });
-              saveLocalHoldings(storageKey, updated);
-              notifyPortfolioUpdated();
-            }
-          })
-          .catch(() => {});
-      }
-    }
-  }, [demo, userId, initialDemoProfile]);
-  async function selectOverviewLayout(choice: OverviewLayout) {
-    const normalized = parseOverviewLayout(choice);
-    const previous = overviewLayout;
-    const mutationVersion = ++layoutMutationRef.current;
-    layoutSave.current?.abort();
-    const controller = new AbortController();
-    layoutSave.current = controller;
-    setOverviewLayoutState({ scope: layoutScope, layout: normalized });
-    try {
-      if (!demo && userId) {
-        const res = await fetch(`${API_BASE}/users/me`, {
-          method: 'PUT',
-          headers: {
-            ...sessionHeaders(),
-            'Content-Type': 'application/json',
-          },
-          credentials: 'include',
-          signal: AbortSignal.any([controller.signal, AbortSignal.timeout(12_000)]),
-          body: JSON.stringify({ overviewLayout: normalized }),
-        });
-        if (!res.ok) {
-          const errJson = await res.json().catch(() => ({}));
-          throw new Error(errJson.message || 'Failed to save overview display.');
-        }
-        const body = await res.json().catch(() => null);
-        const confirmed = parseOverviewLayout(body?.data?.overviewLayout ?? normalized);
-        if (layoutMutationRef.current === mutationVersion) {
-          saveOverviewLayoutLocally(layoutScope, confirmed);
-          setOverviewLayoutState({ scope: layoutScope, layout: confirmed });
-          setUserProfile((current) => ({ ...current, overviewLayout: confirmed }));
-        }
-        return;
-      }
-      if (!saveOverviewLayoutLocally(layoutScope, normalized)) {
-        throw new Error('Browser storage could not save this demo overview display.');
-      }
-    } catch (error) {
-      // Restored the prior display on every failed save, including network and storage failures.
-      if (layoutMutationRef.current === mutationVersion) {
-        setOverviewLayoutState({ scope: layoutScope, layout: previous });
-      }
-      throw error;
-    } finally {
-      if (layoutSave.current === controller) layoutSave.current = null;
-    }
+  const [userProfile, setUserProfile] = useState<UserProfile>(DEMO_PROFILES[initialDemoProfile]);
+  useEffect(() => setUserProfile(DEMO_PROFILES[profile] || DEMO_PROFILES[2]), [profile]);
+  function selectOverviewLayout(choice: OverviewLayout) {
+    const layout = parseOverviewLayout(choice);
+    saveOverviewLayoutLocally(layoutScope, layout);
+    setOverviewLayoutState({ scope: layoutScope, layout });
   }
   function openView(next: View) {
     setAccountOpen(false);
@@ -294,7 +108,7 @@ export default function App() {
     if (allowed && request === searchRequest.current) setSearchTarget({ ...destination, request });
     return allowed && request === searchRequest.current;
   }
-  if (!demo && !userId) return null;
+
   return (
     <CurrencyProvider scope={layoutScope}>
       <SearchNavigation.Provider value={searchTarget}>
@@ -340,14 +154,6 @@ export default function App() {
                 </button>
               ))}
             </nav>
-            <Suspense fallback={<div className="pulse-slot" aria-hidden="true" />}>
-              <SidebarPulse
-                key={`pulse-${demo}-${profile}`}
-                userId={profile}
-                demo={demo}
-                onNavigate={openView}
-              />
-            </Suspense>
             <WorkspaceSupport />
           </aside>
           <main className="flex-1 min-w-0">
@@ -470,7 +276,7 @@ export default function App() {
                       className="block w-full cursor-pointer rounded-lg px-3 py-2 text-left text-sm text-text hover:bg-hover-bg"
                       onClick={() => void openSearchResult({ view: 'history', kind: 'page' })}
                     >
-                      My saved simulations
+                      Saved demo simulations
                     </button>
                     <button
                       type="button"
@@ -483,7 +289,7 @@ export default function App() {
                         })
                       }
                     >
-                      Manage my assets
+                      Sample assets
                     </button>
                     <button
                       type="button"
@@ -494,7 +300,7 @@ export default function App() {
                         accountButton.current?.focus();
                       }}
                     >
-                      Profile & settings
+                      Demo settings
                     </button>
                   </div>
                 )}
@@ -502,15 +308,30 @@ export default function App() {
               <button
                 type="button"
                 className="inline-flex shrink-0 items-center justify-center gap-1.75 whitespace-nowrap rounded-[7px] px-3.25 py-2.25 text-[11px] font-medium min-h-8.5 cursor-pointer bg-transparent border border-transparent text-(--ui-text-a4b2c9) hover:bg-(--ui-surface-hover-232f43) hover:text-text"
-                onClick={async () => {
-                  if (!demo) await endSession();
-                  location.replace(demo ? '/' : '/login');
-                }}
+                onClick={() => location.assign('/')}
               >
-                {demo ? 'Exit demo' : 'Sign out'} ↗
+                Exit demo ↗
               </button>
             </header>
             <CurrencyNotice />
+            <div
+              className="mx-4 mt-4 rounded-lg border border-border bg-surface p-3 text-xs text-muted"
+              role="note"
+            >
+              Portfolio demo · Fictional finances and illustrative market prices. Changes stay in
+              this browser. Please use sample values only. Forecasts are educational, not financial
+              advice.
+              <button
+                className="ml-3 cursor-pointer underline"
+                onClick={() => {
+                  for (const key of Object.keys(localStorage))
+                    if (key.startsWith('finapp')) localStorage.removeItem(key);
+                  location.assign('/dashboard/');
+                }}
+              >
+                Reset demo
+              </button>
+            </div>
             {demo && (
               <div className="p-[29px_32px_24px] flex justify-between items-center gap-5 max-[760px]:items-start max-[760px]:p-[23px_16px_18px] max-[760px]:flex-col max-[760px]:gap-4">
                 {demo && (
@@ -526,7 +347,7 @@ export default function App() {
                       className="text-xs min-w-45 bg-(--ui-surface-171e2b) border border-border rounded-lg text-(--ui-text-edf2fa) px-2.75 py-2.5 cursor-pointer max-[760px]:flex-1"
                       value={profile}
                       onChange={(e) => {
-                        const next = Number(e.target.value);
+                        const next = demoProfile(e.target.value);
                         searchRequest.current++;
                         setSearchTarget(null);
                         setAccountOpen(false);
@@ -551,12 +372,7 @@ export default function App() {
                 </p>
               }
             >
-              {view === 'news' ? (
-                <NewsTab
-                  key={`news-${demo}-${profile}`}
-                  storageKey={`finapp-reading-list-v1:${demo ? 'demo' : 'user'}:${profile}`}
-                />
-              ) : view === 'history' ? (
+              {view === 'history' ? (
                 <HistoryTab
                   key={`history-${demo}-${profile}`}
                   userId={profile}
@@ -571,8 +387,8 @@ export default function App() {
                   view={view}
                   search={search}
                   userProfile={userProfile}
-                  profileStatus={demo ? 'ready' : profileStatus}
-                  onRetryProfile={() => retryProfile((attempt) => attempt + 1)}
+                  profileStatus="ready"
+                  onRetryProfile={() => {}}
                   onUpdateProfile={setUserProfile}
                   activeTheme={theme}
                   onSelectTheme={selectTheme}

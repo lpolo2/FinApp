@@ -1,6 +1,6 @@
+import { demoRequest } from '../demo/request';
 import { useEffect, useState } from 'react';
 import { API_BASE, type GraphData } from './finance';
-import { sessionHeaders } from './session';
 import { decryptFromDemoStorage } from '../budgeting/budget-crypto';
 import { resolveDemoTransactions } from '../budgeting/demo-budget';
 import { syncGraphNodesToRecurring } from '../budgeting/budgeting-bridge';
@@ -107,9 +107,9 @@ export function useOverviewBudgetSnapshot(
 
       try {
         const request = (path: string) =>
-          fetch(`${API_BASE}/${path}`, {
-            headers: sessionHeaders(),
-            credentials: 'include',
+          demoRequest(`${API_BASE}/${path}`, {
+            headers: {},
+
             signal: AbortSignal.any([controller.signal, AbortSignal.timeout(12_000)]),
           }).then(async (res) => {
             if (!res.ok) throw new Error('Unavailable');

@@ -1,5 +1,4 @@
 import type { View, GraphData } from '../common/finance';
-import type { Article } from '../news/news-model';
 import type { RunSummary } from '../history/run-store';
 import type { Transaction, RecurringTransaction, Stock } from '../budgeting/types';
 import { cashFlowGroups } from '../workspace/cash-flow-groups';
@@ -22,7 +21,6 @@ export interface SearchDestination {
   id?: string;
   section?: string;
   label?: string;
-  article?: Article;
 }
 export type SearchTarget = SearchDestination & { request: number };
 export interface SearchEntry {
@@ -39,7 +37,6 @@ export const searchCategories = [
   ['nodes', 'Nodes & groups'],
   ['budget', 'Budget records'],
   ['investments', 'Investments'],
-  ['news', 'News'],
   ['history', 'Saved runs'],
 ] as const;
 
@@ -69,7 +66,7 @@ const plain = (value: unknown) =>
     : typeof value === 'number' && Number.isFinite(value)
       ? String(value)
       : '';
-export const searchPages = (demo: boolean): SearchEntry[] =>
+const originalSearchPages = (demo: boolean): SearchEntry[] =>
   [
     [
       'overview',
@@ -103,7 +100,7 @@ export const searchPages = (demo: boolean): SearchEntry[] =>
     ],
     [
       'ai',
-      'AI Coach',
+      'Scenario guide',
       'Explore and discuss financial what-ifs',
       'chat ollama assistant planning stress test comparison',
     ],
@@ -212,13 +209,13 @@ export const searchPages = (demo: boolean): SearchEntry[] =>
       },
       ...[
         ['lab', 'AI scenario lab', 'what if stress test assumptions comparison'],
-        ['markets', 'AI Coach market briefing', 'markets news volatility benchmark'],
-        ['saved', 'AI Coach comparison notebook', 'saved comparisons temporary notebook'],
-        ['chat', 'Ask AI Coach', 'chat question assistant ollama conversation'],
+        ['markets', 'Scenario guide market briefing', 'markets news volatility benchmark'],
+        ['saved', 'Scenario guide comparison notebook', 'saved comparisons temporary notebook'],
+        ['chat', 'Ask Scenario guide', 'chat question assistant ollama conversation'],
       ].map(([section, title, keywords]) => ({
         key: `coach:${section}`,
         title,
-        detail: 'AI Coach',
+        detail: 'Scenario guide',
         keywords,
         category: 'pages' as const,
         destination: { view: 'ai' as const, kind: 'section' as const, section },
@@ -377,15 +374,6 @@ export function stockEntries(stocks: Stock[]): SearchEntry[] {
       destination: { view: 'investing', kind: 'holding', id: s.ticker, label: s.ticker },
     }));
 }
-export const articleEntries = (articles: Article[]): SearchEntry[] =>
-  articles.map((a) => ({
-    key: `article:${a.id}`,
-    title: a.title,
-    detail: `${a.source} · ${new Date(a.published_at).toLocaleDateString()}`,
-    category: 'news',
-    keywords: `${a.source} ${a.topic} ${a.published_at} ${dateWords(a.published_at)} ${a.url}`,
-    destination: { view: 'news', kind: 'article', id: a.id, article: a },
-  }));
 export const runEntries = (runs: RunSummary[]): SearchEntry[] =>
   runs
     .filter(
@@ -433,3 +421,27 @@ export function searchEntries(entries: SearchEntry[], query: string, category = 
     .sort((a, b) => b.rank - a.rank || a.order - b.order)
     .map((r) => r.entry);
 }
+
+export const searchPages = (demo: boolean): SearchEntry[] =>
+  originalSearchPages(demo)
+    .filter(
+      (entry) =>
+        entry.destination.view !== 'news' &&
+        entry.destination.section !== 'import' &&
+        entry.destination.section !== 'Profile' &&
+        !(entry.destination.view === 'ai' && entry.destination.kind !== 'page'),
+    )
+    .map((entry) => ({
+      ...entry,
+      title:
+        entry.title === 'Scenario guide'
+          ? 'Scenario guide'
+          : entry.title === 'Profile & settings'
+            ? 'Demo settings'
+            : entry.title,
+      detail:
+        entry.destination.view === 'settings'
+          ? 'Appearance and educational model preferences'
+          : entry.detail,
+      keywords: entry.keywords.replace(/import|csv|spreadsheet|ollama|chat|export|avatar/g, ''),
+    }));

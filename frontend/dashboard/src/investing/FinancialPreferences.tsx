@@ -110,24 +110,7 @@ export function SimulationPreferences({
               <option value="debt">Debt payoff</option>
             </select>
           </label>
-          <label className="space-y-1 text-sm text-muted">
-            Historical asset class
-            <select
-              className={field}
-              value={draft.assetClass}
-              onChange={(event) =>
-                setDraft({
-                  ...draft,
-                  assetClass: event.target.value as SimulationDefaults['assetClass'],
-                })
-              }
-            >
-              <option value="US_STOCKS">US stocks · SPY</option>
-              <option value="BONDS">US bonds · AGG</option>
-              <option value="INTL_STOCKS">International stocks · EFA</option>
-              <option value="REAL_ESTATE">Real estate · VNQ</option>
-            </select>
-          </label>
+
           <label className="flex gap-2 items-center text-sm text-muted">
             <input
               type="checkbox"
@@ -136,38 +119,7 @@ export function SimulationPreferences({
             />
             Include scheduled investment transfers
           </label>
-          <label className="space-y-1 text-sm text-muted">
-            Market return source
-            <select
-              className={field}
-              value={draft.marketSource}
-              onChange={(event) =>
-                setDraft({
-                  ...draft,
-                  marketSource: event.target.value === 'manual' ? 'manual' : 'historical',
-                })
-              }
-            >
-              <option value="historical">Historical sample</option>
-              <option value="manual">Manual return and volatility</option>
-            </select>
-          </label>
-          <label className="space-y-1 text-sm text-muted">
-            Historical return baseline
-            <select
-              className={field}
-              value={draft.returnMode}
-              onChange={(event) =>
-                setDraft({
-                  ...draft,
-                  returnMode: event.target.value === 'observed' ? 'observed' : 'forward',
-                })
-              }
-            >
-              <option value="forward">Center on the annual return assumption</option>
-              <option value="observed">Use observed historical returns</option>
-            </select>
-          </label>
+
           <label className="space-y-1 text-sm text-muted">
             Debt comparison shown first
             <select
@@ -304,7 +256,7 @@ export function BalancePreferences({
             display.saveDisplay(currency);
             currencyDirty(false);
             setNotice(
-              `Applied ${currency} across this profile. Entered amounts and CSV exports remain USD.`,
+              `Applied ${currency} across this profile. Entered amounts and saved records remain USD.`,
             );
           } catch (error) {
             setNotice(

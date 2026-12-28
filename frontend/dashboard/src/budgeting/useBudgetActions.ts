@@ -9,7 +9,6 @@ import { budgetRequest } from './budget-request';
 import { reconcileBudgetGraph } from './budget-graph-update';
 import { generateDemoOccurrences } from './budget-occurrences';
 import { API_BASE, dollars, parseGraph } from '../common/finance';
-import { sessionHeaders } from '../common/session';
 import {
   notifyPortfolioUpdated,
   addStockUnified,
@@ -250,8 +249,8 @@ export function useBudgetActions(props: BudgetingTabProps, data: ReturnType<type
 
       const res = await budgetRequest(endpoint, {
         method: editingTransId ? 'PUT' : 'POST',
-        headers: { 'Content-Type': 'application/json', ...sessionHeaders() },
-        credentials: 'include',
+        headers: { 'Content-Type': 'application/json', ...{} },
+
         body: JSON.stringify(payload),
       });
 
@@ -354,8 +353,7 @@ export function useBudgetActions(props: BudgetingTabProps, data: ReturnType<type
     try {
       const res = await budgetRequest(`${API_BASE}/transactions/${id}`, {
         method: 'DELETE',
-        headers: sessionHeaders(),
-        credentials: 'include',
+        headers: {},
       });
       if (!res.ok) {
         const errJson = await res.json().catch(() => ({}));
@@ -523,8 +521,7 @@ export function useBudgetActions(props: BudgetingTabProps, data: ReturnType<type
           const res = await budgetRequest(
             `${API_BASE}/market/stocks/${encodeURIComponent(ticker)}`,
             {
-              headers: sessionHeaders(),
-              credentials: 'include',
+              headers: {},
             },
           );
           if (res.ok) {
@@ -566,8 +563,8 @@ export function useBudgetActions(props: BudgetingTabProps, data: ReturnType<type
 
       const res = await budgetRequest(endpoint, {
         method: editingStockId ? 'PUT' : 'POST',
-        headers: { 'Content-Type': 'application/json', ...sessionHeaders() },
-        credentials: 'include',
+        headers: { 'Content-Type': 'application/json', ...{} },
+
         body: JSON.stringify(payload),
       });
 
@@ -593,9 +590,9 @@ export function useBudgetActions(props: BudgetingTabProps, data: ReturnType<type
               method: 'POST',
               headers: {
                 'Content-Type': 'application/json',
-                ...sessionHeaders(),
+                ...{},
               },
-              credentials: 'include',
+
               body: JSON.stringify({
                 userId,
                 stockId: editingStockId,
@@ -658,8 +655,7 @@ export function useBudgetActions(props: BudgetingTabProps, data: ReturnType<type
     try {
       const res = await budgetRequest(`${API_BASE}/stocks/${id}`, {
         method: 'DELETE',
-        headers: sessionHeaders(),
-        credentials: 'include',
+        headers: {},
       });
       if (!res.ok) throw new Error('Failed to delete stock');
       setStatusMessage({ type: 'success', text: 'Stock deleted.' });
@@ -784,8 +780,8 @@ export function useBudgetActions(props: BudgetingTabProps, data: ReturnType<type
 
       const res = await budgetRequest(`${API_BASE}/stock-transactions`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', ...sessionHeaders() },
-        credentials: 'include',
+        headers: { 'Content-Type': 'application/json', ...{} },
+
         body: JSON.stringify(payload),
       });
 
@@ -892,8 +888,8 @@ export function useBudgetActions(props: BudgetingTabProps, data: ReturnType<type
 
       const res = await budgetRequest(endpoint, {
         method: editingRecurId ? 'PUT' : 'POST',
-        headers: { 'Content-Type': 'application/json', ...sessionHeaders() },
-        credentials: 'include',
+        headers: { 'Content-Type': 'application/json', ...{} },
+
         body: JSON.stringify({ ...activeRecurDraft, userId }),
       });
 
@@ -970,8 +966,7 @@ export function useBudgetActions(props: BudgetingTabProps, data: ReturnType<type
     try {
       const res = await budgetRequest(`${API_BASE}/recurring-transactions/${id}`, {
         method: 'DELETE',
-        headers: sessionHeaders(),
-        credentials: 'include',
+        headers: {},
       });
       if (!res.ok) throw new Error('Delete failed');
       if (graphSync && onUpdateGraph) {
@@ -1041,8 +1036,7 @@ export function useBudgetActions(props: BudgetingTabProps, data: ReturnType<type
       const res = await budgetRequest(`${API_BASE}/recurring-transactions/generate`, {
         signal: controller.signal,
         method: 'POST',
-        headers: sessionHeaders(),
-        credentials: 'include',
+        headers: {},
       });
       if (!res.ok) throw new Error('Generation failed');
       const json = await res.json();
@@ -1121,8 +1115,8 @@ export function useBudgetActions(props: BudgetingTabProps, data: ReturnType<type
       for (const t of newTemplates) {
         const res = await budgetRequest(`${API_BASE}/recurring-transactions`, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json', ...sessionHeaders() },
-          credentials: 'include',
+          headers: { 'Content-Type': 'application/json', ...{} },
+
           body: JSON.stringify({ ...t, userId }),
         });
         if (res.ok) count++;
@@ -1183,8 +1177,8 @@ export function useBudgetActions(props: BudgetingTabProps, data: ReturnType<type
       for (const t of newTemplates) {
         const res = await budgetRequest(`${API_BASE}/recurring-transactions`, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json', ...sessionHeaders() },
-          credentials: 'include',
+          headers: { 'Content-Type': 'application/json', ...{} },
+
           body: JSON.stringify({ ...t, userId }),
         });
         if (res.ok) count++;

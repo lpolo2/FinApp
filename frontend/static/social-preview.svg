@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#0c1018"/>
+  <circle cx="118" cy="141" r="30" fill="#b5a3ef"/>
+  <text x="175" y="164" fill="#edf2fa" font-family="Arial,sans-serif" font-size="66" font-weight="700">FinApp</text>
+  <text x="90" y="290" fill="#edf2fa" font-family="Arial,sans-serif" font-size="54">Explore your financial what-ifs.</text>
+  <text x="90" y="370" fill="#a4b2c9" font-family="Arial,sans-serif" font-size="29">An interactive portfolio demo with fictional data</text>
+  <path d="M95 510h170l95-55 130 35 125-105 100 35 200-135" fill="none" stroke="#8de3c8" stroke-width="8"/>
+  <text x="90" y="578" fill="#b5a3ef" font-family="Arial,sans-serif" font-size="24">No account needed · Browser-only sandbox</text>
+</svg>

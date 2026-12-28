@@ -68,7 +68,7 @@ export function parseMarketSnapshot(
   });
   const fetchedAt = typeof value.fetched_at === 'string' ? Date.parse(value.fetched_at) : now;
   if (!Number.isFinite(fetchedAt) || fetchedAt > now + 300000)
-    throw Error('This market chart has an invalid fetch timestamp.');
+    throw Error('This market chart has an invalid demoRequest timestamp.');
   const last = points.at(-1)!;
   const change = (last.close / points[0].close - 1) * 100;
   if (!Number.isFinite(change))

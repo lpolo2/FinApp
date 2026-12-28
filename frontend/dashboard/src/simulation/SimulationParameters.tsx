@@ -58,9 +58,6 @@ export function SimulationParameters({
   onAssumptionsChange,
   onDebtMinimumChange,
   marketSource,
-  setMarketSource,
-  assetClass,
-  setAssetClass,
   returnMode,
   setReturnMode,
   annualReturn,
@@ -139,30 +136,6 @@ export function SimulationParameters({
       )}
       {simulationType !== 'debt' && (
         <section className="my-4.25 p-0 border-0">
-          <label className="flex flex-col gap-2 text-[11px] text-(--ui-text-b9c5d9) mt-4.25">
-            Market assumptions
-            <select
-              className="w-full min-w-0 mt-2 px-2.5 py-1.5 text-xs rounded-[7px] border border-border bg-base text-text"
-              value={marketSource}
-              onChange={(e) => setMarketSource(e.target.value as 'historical' | 'manual')}
-            >
-              <option value="historical">Free historical calibration</option>
-              <option value="manual">Editable price return assumptions</option>
-            </select>
-          </label>
-          <label className="flex flex-col gap-2 text-[11px] text-(--ui-text-b9c5d9) mt-4.25">
-            Investment benchmark
-            <select
-              className="w-full min-w-0 mt-2 px-2.5 py-1.5 text-xs rounded-[7px] border border-border bg-base text-text"
-              value={assetClass}
-              onChange={(e) => setAssetClass(e.target.value)}
-            >
-              <option value="US_STOCKS">US stocks · SPY</option>
-              <option value="BONDS">US bonds · AGG</option>
-              <option value="INTL_STOCKS">International stocks · EFA</option>
-              <option value="REAL_ESTATE">Real estate · VNQ</option>
-            </select>
-          </label>
           <div className="bg-(--ui-surface-0c1520) border border-(--ui-border-2a3d51) rounded-[9px] p-3.25 my-4">
             <p className="text-[10px] text-(--ui-text-95abc2) leading-[1.6] mb-3.5 mt-0">
               {marketSource === 'manual'

@@ -1,4 +1,4 @@
-export const API_BASE = import.meta.env.VITE_API_URL || '/api/v1';
+export const API_BASE = '/demo';
 export type NodeType =
   'INCOME' | 'CHECKING' | 'SAVINGS' | 'INVESTMENT' | 'DEBT' | 'EXPENSE' | 'ASSET';
 export type SimulationType = 'monte_carlo' | 'markov' | 'debt';
@@ -665,16 +665,4 @@ export function parseGraph(value: unknown): GraphData {
     };
   });
   return { nodes: positioned, edges, assumptions };
-}
-export function downloadJson(value: unknown, name: string) {
-  // Released the temporary download URL after the browser had started reading
-  // it, avoiding retained Blob memory after repeated scenario exports.
-  const url = URL.createObjectURL(
-    new Blob([JSON.stringify(value, null, 2)], { type: 'application/json' }),
-  );
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = name;
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }

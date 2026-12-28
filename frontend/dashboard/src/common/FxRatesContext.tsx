@@ -1,3 +1,4 @@
+import { demoRequest } from '../demo/request';
 import {
   createContext,
   useCallback,
@@ -37,7 +38,9 @@ export function FxRatesProvider({ children }: { children: ReactNode }) {
     setLoading(true);
     const timeout = window.setTimeout(() => controller.abort('timeout'), 15000);
     try {
-      const response = await fetch(`${API_BASE}/market/currencies`, { signal: controller.signal });
+      const response = await demoRequest(`${API_BASE}/market/currencies`, {
+        signal: controller.signal,
+      });
       if (!response.ok) throw Error('Exchange rates could not be refreshed.');
       const body: unknown = await response.json();
       const incoming = parseFxQuotes(body);

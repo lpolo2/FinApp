@@ -1,3 +1,4 @@
+const label = (value: string) => value.replaceAll('_', ' ').replace(/([a-z])([A-Z])/g, '$1 $2');
 export type CsvCell = string | number | boolean | null | undefined;
 export type CsvRows = CsvCell[][];
 
@@ -20,24 +21,6 @@ export function csvText(rows: CsvRows): string {
   );
 }
 
-export function downloadCsv(rows: CsvRows, filename: string) {
-  const url = URL.createObjectURL(new Blob([csvText(rows)], { type: 'text/csv;charset=utf-8' }));
-  const anchor = document.createElement('a');
-  anchor.href = url;
-  anchor.download = filename.replace(/\.[^.]+$/, '') + '.csv';
-  document.body.append(anchor);
-  anchor.click();
-  anchor.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
-
-const label = (name: string) =>
-  name
-    .replace(/([a-z])([A-Z])/g, '$1 $2')
-    .replace(/_/g, ' ')
-    .replace(/^./, (c) => c.toUpperCase());
-
-// Flattened report context into readable labels instead of exposing nested JSON in spreadsheet cells.
 export function detailRows(value: unknown, prefix = ''): CsvRows {
   if (value == null || typeof value !== 'object') return [[prefix, value as CsvCell]];
   return Object.entries(value).flatMap(([key, item]) =>

@@ -1,0 +1,249 @@
+{
+  "1": {
+    "nodes": [
+      {
+        "id": "1",
+        "nodeType": "INCOME",
+        "name": "Salary",
+        "amountOrBalance": 4583.33,
+        "interestRateApr": 0
+      },
+      {
+        "id": "2",
+        "nodeType": "CHECKING",
+        "name": "Checking Account",
+        "amountOrBalance": 1800,
+        "interestRateApr": 0
+      },
+      {
+        "id": "3",
+        "nodeType": "EXPENSE",
+        "name": "Rent",
+        "amountOrBalance": 1400,
+        "interestRateApr": 0
+      },
+      {
+        "id": "4",
+        "nodeType": "DEBT",
+        "name": "Student Loan A",
+        "amountOrBalance": 22000,
+        "interestRateApr": 5.8
+      },
+      {
+        "id": "5",
+        "nodeType": "DEBT",
+        "name": "Student Loan B",
+        "amountOrBalance": 8000,
+        "interestRateApr": 3.4
+      },
+      {
+        "id": "6",
+        "nodeType": "INVESTMENT",
+        "name": "Roth IRA",
+        "amountOrBalance": 1200,
+        "interestRateApr": 7
+      }
+    ],
+    "edges": [
+      {
+        "id": "1",
+        "sourceNodeId": "1",
+        "targetNodeId": "2",
+        "monthlyFixedFlow": 4583.33
+      },
+      {
+        "id": "2",
+        "sourceNodeId": "2",
+        "targetNodeId": "3",
+        "monthlyFixedFlow": 1400
+      },
+      {
+        "id": "3",
+        "sourceNodeId": "2",
+        "targetNodeId": "4",
+        "monthlyFixedFlow": 300
+      },
+      {
+        "id": "4",
+        "sourceNodeId": "2",
+        "targetNodeId": "5",
+        "monthlyFixedFlow": 150
+      },
+      {
+        "id": "5",
+        "sourceNodeId": "2",
+        "targetNodeId": "6",
+        "monthlyFixedFlow": 200
+      }
+    ]
+  },
+  "2": {
+    "nodes": [
+      {
+        "id": "7",
+        "nodeType": "INCOME",
+        "name": "Salary",
+        "amountOrBalance": 11250,
+        "interestRateApr": 0
+      },
+      {
+        "id": "8",
+        "nodeType": "CHECKING",
+        "name": "Checking Account",
+        "amountOrBalance": 6200,
+        "interestRateApr": 0
+      },
+      {
+        "id": "9",
+        "nodeType": "EXPENSE",
+        "name": "Mortgage",
+        "amountOrBalance": 2800,
+        "interestRateApr": 0
+      },
+      {
+        "id": "10",
+        "nodeType": "EXPENSE",
+        "name": "Childcare & Misc",
+        "amountOrBalance": 1800,
+        "interestRateApr": 0
+      },
+      {
+        "id": "11",
+        "nodeType": "DEBT",
+        "name": "Auto Loan",
+        "amountOrBalance": 14000,
+        "interestRateApr": 4.9
+      },
+      {
+        "id": "12",
+        "nodeType": "INVESTMENT",
+        "name": "401k",
+        "amountOrBalance": 88000,
+        "interestRateApr": 6.5
+      },
+      {
+        "id": "13",
+        "nodeType": "SAVINGS",
+        "name": "College Fund (529)",
+        "amountOrBalance": 15000,
+        "interestRateApr": 2
+      }
+    ],
+    "edges": [
+      {
+        "id": "6",
+        "sourceNodeId": "7",
+        "targetNodeId": "8",
+        "monthlyFixedFlow": 11250
+      },
+      {
+        "id": "7",
+        "sourceNodeId": "8",
+        "targetNodeId": "9",
+        "monthlyFixedFlow": 2800
+      },
+      {
+        "id": "8",
+        "sourceNodeId": "8",
+        "targetNodeId": "10",
+        "monthlyFixedFlow": 1800
+      },
+      {
+        "id": "9",
+        "sourceNodeId": "8",
+        "targetNodeId": "11",
+        "monthlyFixedFlow": 450
+      },
+      {
+        "id": "10",
+        "sourceNodeId": "8",
+        "targetNodeId": "12",
+        "monthlyFixedFlow": 1100
+      },
+      {
+        "id": "11",
+        "sourceNodeId": "8",
+        "targetNodeId": "13",
+        "monthlyFixedFlow": 300
+      }
+    ]
+  },
+  "3": {
+    "nodes": [
+      {
+        "id": "14",
+        "nodeType": "INCOME",
+        "name": "Salary",
+        "amountOrBalance": 8166.67,
+        "interestRateApr": 0
+      },
+      {
+        "id": "15",
+        "nodeType": "CHECKING",
+        "name": "Checking Account",
+        "amountOrBalance": 2500,
+        "interestRateApr": 0
+      },
+      {
+        "id": "16",
+        "nodeType": "EXPENSE",
+        "name": "Living Expenses",
+        "amountOrBalance": 2200,
+        "interestRateApr": 0
+      },
+      {
+        "id": "17",
+        "nodeType": "INVESTMENT",
+        "name": "Index Fund Brokerage",
+        "amountOrBalance": 72000,
+        "interestRateApr": 8
+      },
+      {
+        "id": "18",
+        "nodeType": "INVESTMENT",
+        "name": "401k",
+        "amountOrBalance": 45000,
+        "interestRateApr": 6.5
+      },
+      {
+        "id": "19",
+        "nodeType": "SAVINGS",
+        "name": "Emergency Fund",
+        "amountOrBalance": 20000,
+        "interestRateApr": 1.5
+      }
+    ],
+    "edges": [
+      {
+        "id": "12",
+        "sourceNodeId": "14",
+        "targetNodeId": "15",
+        "monthlyFixedFlow": 8166.67
+      },
+      {
+        "id": "13",
+        "sourceNodeId": "15",
+        "targetNodeId": "16",
+        "monthlyFixedFlow": 2200
+      },
+      {
+        "id": "14",
+        "sourceNodeId": "15",
+        "targetNodeId": "17",
+        "percentageFlow": 50
+      },
+      {
+        "id": "15",
+        "sourceNodeId": "15",
+        "targetNodeId": "18",
+        "percentageFlow": 20
+      },
+      {
+        "id": "16",
+        "sourceNodeId": "15",
+        "targetNodeId": "19",
+        "percentageFlow": 5
+      }
+    ]
+  }
+}
